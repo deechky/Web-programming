@@ -1,0 +1,20 @@
+﻿@{
+    ViewBag.Title = "Prijava";
+}
+
+<h2>Prijava</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div style="color:red">@ViewBag.Error</div>
+}
+
+<form method="post" action="/Auth/Login">
+    <label>Korisničko ime:</label><br />
+    <input type="text" name="korisnickoIme" /><br /><br />
+
+    <label>Lozinka:</label><br />
+    <input type="password" name="lozinka" /><br /><br />
+
+    <button type="submit">Prijavi se</button>
+</form>
