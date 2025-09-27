@@ -1,0 +1,34 @@
+﻿@model TuristickaAgencija.Models.UserModel
+
+@{
+    ViewBag.Title = "Registracija";
+}
+
+<h2>Registracija</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div style="color:red">@ViewBag.Error</div>
+}
+
+<form method="post" action="/Auth/Register">
+    <label>Korisničko ime:</label><br />
+    @Html.TextBoxFor(m => m.KorisnickoIme)<br /><br />
+
+    <label>Lozinka:</label><br />
+    @Html.PasswordFor(m => m.Lozinka)<br /><br />
+
+    <label>Ime:</label><br />
+    @Html.TextBoxFor(m => m.Ime)<br /><br />
+
+    <label>Prezime:</label><br />
+    @Html.TextBoxFor(m => m.Prezime)<br /><br />
+
+    <label>Email:</label><br />
+    @Html.TextBoxFor(m => m.Email)<br /><br />
+
+    <label>Telefon:</label><br />
+    @Html.TextBoxFor(m => m.Telefon)<br /><br />
+
+    <button type="submit">Registruj se</button>
+</form>

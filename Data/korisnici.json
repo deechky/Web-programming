@@ -1,29 +1,47 @@
-﻿[
-	{
-		"KorisnickoIme": "dajanaftn",
-		"Lozinka": "dajanaftn",
-		"Ime": "Dajana",
-		"Prezime": "Bulic",
-		"Email": "bulic.dajanaaa@gmail.com",
-		"Telefon": "062721705",
-		"Uloga": 0
-	},
-	{
-		"KorisnickoIme": "menadzer1",
-		"Lozinka": "menadzer1",
-		"Ime": "Pera",
-		"Prezime": "Peric",
-		"Email": "menadzer@agencija.com",
-		"Telefon": "060123456",
-		"Uloga": 1
-	},
-	{
-		"KorisnickoIme": "turista1",
-		"Lozinka": "turista1",
-		"Ime": "Ana",
-		"Prezime": "Anić",
-		"Email": "turista@agencija.com",
-		"Telefon": "060333333",
-		"Uloga": 2
-	}
+[
+  {
+    "KorisnickoIme": "dajanaftn",
+    "Lozinka": "dajanaftn",
+    "Ime": "Dajana",
+    "Prezime": "Bulic",
+    "Email": "bulic.dajanaaa@gmail.com",
+    "Telefon": "062721705",
+    "Uloga": 0
+  },
+  {
+    "KorisnickoIme": "menadzer1",
+    "Lozinka": "menadzer1",
+    "Ime": "Pera",
+    "Prezime": "Peric",
+    "Email": "menadzer@agencija.com",
+    "Telefon": "060123456",
+    "Uloga": 1
+  },
+  {
+    "KorisnickoIme": "turista1",
+    "Lozinka": "turista1",
+    "Ime": "Ana",
+    "Prezime": "Anić",
+    "Email": "turista@agencija.com",
+    "Telefon": "060333333",
+    "Uloga": 2
+  },
+  {
+    "KorisnickoIme": "turista2",
+    "Lozinka": "turista2",
+    "Ime": "Mirko",
+    "Prezime": "Mirkic",
+    "Email": "mirko123@gmail.com",
+    "Telefon": "067989807",
+    "Uloga": 2
+  },
+  {
+    "KorisnickoIme": "aaa",
+    "Lozinka": "aaaaa",
+    "Ime": "aaaaa",
+    "Prezime": "aaaa",
+    "Email": "aaa@gmail.com",
+    "Telefon": "060111111",
+    "Uloga": 2
+  }
 ]

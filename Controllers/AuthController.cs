@@ -9,7 +9,7 @@ namespace TuristickaAgencija.Controllers
 {
     public class AuthController : Controller
     {
-        private string korisniciPath = Path.Combine(System.Web.Hosting.HostingEnvironment.MapPath("~/Data"), "korisnici.json");
+        private string korisniciPath = System.Web.HttpContext.Current.Server.MapPath("~/Data/korisnici.json");
 
         private List<UserModel> UcitajKorisnike()
         {
@@ -48,5 +48,38 @@ namespace TuristickaAgencija.Controllers
             Session.Clear();
             return RedirectToAction("Login");
         }
+
+        // GET: Register stranica
+        public ActionResult Register()
+        {
+            return View();
+        }
+
+        // POST: Register akcija
+        [HttpPost]
+        public ActionResult Register(UserModel noviKorisnik)
+        {
+            var korisnici = UcitajKorisnike();
+
+            // provera da li vec postoji korisnicko ime
+            if (korisnici.Any(u => u.KorisnickoIme == noviKorisnik.KorisnickoIme))
+            {
+                ViewBag.Error = "Korisničko ime već postoji!";
+                return View();
+            }
+
+            // nova registracija uvek dobija ulogu Turista
+            noviKorisnik.Uloga = Uloga.Turista;
+
+            // dodaj u listu i sacuvaj u JSON
+            korisnici.Add(noviKorisnik);
+            var json = JsonConvert.SerializeObject(korisnici, Formatting.Indented);
+            System.IO.File.WriteAllText(korisniciPath, json);
+
+            // automatski loguj korisnika posle registracije
+            Session["User"] = noviKorisnik;
+            return RedirectToAction("Index", "Home");
+        }
+
     }
 }

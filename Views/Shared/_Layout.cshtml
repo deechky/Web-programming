@@ -20,6 +20,18 @@
                     <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
                     <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
                     <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+                    @if (Session["User"] == null)
+                    {
+                        <li>@Html.ActionLink("Prijava", "Login", "Auth", new { area = "" }, new { @class = "nav-link text-success" })</li>
+                        <li>@Html.ActionLink("Registracija", "Register", "Auth", new { area = "" }, new { @class = "nav-link text-info" })</li>
+                    }
+                    else
+                    {
+                        <li>@Html.ActionLink("Odjava", "Logout", "Auth", new { area = "" }, new { @class = "nav-link text-danger" })</li>
+                    }
+
+
                 </ul>
             </div>
         </div>
