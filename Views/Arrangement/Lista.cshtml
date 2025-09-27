@@ -1,0 +1,37 @@
+﻿@model List<TuristickaAgencija.Models.ArrangementModel>
+
+@{
+    ViewBag.Title = "Lista aranžmana";
+}
+
+<h2>Lista aranžmana</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Naziv</th>
+            <th>Tip</th>
+            <th>Lokacija</th>
+            <th>Datum polaska</th>
+            <th>Datum povratka</th>
+            <th>Prevoz</th>
+            <th>Cena (€)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var aranzman in Model)
+        {
+            <tr>
+                <td>
+                    @Html.ActionLink(aranzman.Naziv, "Detalji", "Arrangement", new { id = aranzman.Id }, null)
+                </td>
+                <td>@aranzman.Tip</td>
+                <td>@aranzman.Lokacija</td>
+                <td>@aranzman.DatumPolaska.ToShortDateString()</td>
+                <td>@aranzman.DatumPovratka.ToShortDateString()</td>
+                <td>@aranzman.Prevoz</td>
+                <td>@aranzman.Cena</td>
+            </tr>
+        }
+    </tbody>
+</table>

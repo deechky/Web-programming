@@ -1,0 +1,16 @@
+﻿@model TuristickaAgencija.Models.ArrangementModel
+
+@{
+    ViewBag.Title = "Detalji aranžmana";
+}
+
+<h2>@Model.Naziv</h2>
+
+<p><b>Tip:</b> @Model.Tip</p>
+<p><b>Lokacija:</b> @Model.Lokacija</p>
+<p><b>Datum polaska:</b> @Model.DatumPolaska.ToShortDateString()</p>
+<p><b>Datum povratka:</b> @Model.DatumPovratka.ToShortDateString()</p>
+<p><b>Prevoz:</b> @Model.Prevoz</p>
+<p><b>Cena:</b> @Model.Cena €</p>
+
+<p><a href="/Arrangement/Lista">← Povratak na listu</a></p>
