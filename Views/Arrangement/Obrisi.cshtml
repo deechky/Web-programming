@@ -1,0 +1,25 @@
+﻿@model TuristickaAgencija.Models.ArrangementModel
+
+@{
+    ViewBag.Title = "Brisanje aranžmana";
+}
+
+<h2>Brisanje aranžmana</h2>
+
+<p>Da li ste sigurni da želite da obrišete ovaj aranžman?</p>
+
+<ul>
+    <li><b>Naziv:</b> @Model.Naziv</li>
+    <li><b>Tip aranžmana:</b> @Model.Tip</li>
+    <li><b>Lokacija:</b> @Model.Lokacija</li>
+    <li><b>Datum početka:</b> @Model.DatumPocetka.ToString("dd/MM/yyyy")</li>
+    <li><b>Datum završetka:</b> @Model.DatumZavrsetka.ToString("dd/MM/yyyy")</li>
+</ul>
+
+@using (Html.BeginForm("Obrisi", "Arrangement", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.Id)
+
+    <button type="submit">Obriši</button>
+    <a href="/Arrangement/Lista">Otkaži</a>
+}

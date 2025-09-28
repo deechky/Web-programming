@@ -6,11 +6,70 @@
 
 <h2>@Model.Naziv</h2>
 
-<p><b>Tip:</b> @Model.Tip</p>
+<p><b>Tip aranžmana:</b> @Model.Tip</p>
+<p><b>Tip prevoza:</b> @Model.Prevoz</p>
 <p><b>Lokacija:</b> @Model.Lokacija</p>
-<p><b>Datum polaska:</b> @Model.DatumPolaska.ToShortDateString()</p>
-<p><b>Datum povratka:</b> @Model.DatumPovratka.ToShortDateString()</p>
-<p><b>Prevoz:</b> @Model.Prevoz</p>
-<p><b>Cena:</b> @Model.Cena €</p>
+<p><b>Datum početka:</b> @Model.DatumPocetka.ToString("dd/MM/yyyy")</p>
+<p><b>Datum završetka:</b> @Model.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+<p><b>Maksimalan broj putnika:</b> @Model.MaksimalanBrojPutnika</p>
+
+<hr />
+
+<h3>Opis aranžmana</h3>
+<p>@Model.Opis</p>
+
+<h3>Program putovanja</h3>
+<p>@Model.Program</p>
+
+@if (!string.IsNullOrEmpty(Model.Poster))
+{
+    <h3>Poster aranžmana</h3>
+    <img src="~/Content/Posters/@Model.Poster" alt="Poster" style="max-width:300px" />
+}
+
+<hr />
+
+@if (Model.Smestaji != null && Model.Smestaji.Any())
+{
+    <h3>Smeštaji</h3>
+    foreach (var smestaj in Model.Smestaji.Where(s => !s.Obrisan))
+    {
+        <div style="margin-bottom:20px; padding:10px; border:1px solid #ccc;">
+            <p><b>Naziv:</b> @smestaj.Naziv</p>
+            <p><b>Tip:</b> @smestaj.Tip</p>
+            <p><b>Broj zvezdica:</b> @smestaj.BrojZvezdica</p>
+            <p><b>Bazen:</b> @(smestaj.Bazen ? "Da" : "Ne")</p>
+            <p><b>Spa centar:</b> @(smestaj.SpaCentar ? "Da" : "Ne")</p>
+            <p><b>Prilagođeno invaliditetu:</b> @(smestaj.InvaliditetPrilagodjeno ? "Da" : "Ne")</p>
+            <p><b>Wifi:</b> @(smestaj.Wifi ? "Da" : "Ne")</p>
+
+            @if (smestaj.Jedinice != null && smestaj.Jedinice.Any())
+            {
+                <h4>Smeštajne jedinice</h4>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Broj gostiju</th>
+                            <th>Ljubimci</th>
+                            <th>Cena</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var j in smestaj.Jedinice.Where(x => !x.Obrisan))
+                        {
+                            <tr>
+                                <td>@j.DozvoljenBrojGostiju</td>
+                                <td>@(j.DozvoljeniLjubimci ? "Da" : "Ne")</td>
+                                <td>@j.Cena</td>
+                                <td>@(j.Rezervisana ? "Zauzeta" : "Slobodna")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    }
+}
 
 <p><a href="/Arrangement/Lista">← Povratak na listu</a></p>

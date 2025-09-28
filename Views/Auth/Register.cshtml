@@ -24,11 +24,14 @@
     <label>Prezime:</label><br />
     @Html.TextBoxFor(m => m.Prezime)<br /><br />
 
+    <label>Pol:</label><br />
+    @Html.EnumDropDownListFor(m => m.Pol)<br /><br />
+
     <label>Email:</label><br />
     @Html.TextBoxFor(m => m.Email)<br /><br />
 
-    <label>Telefon:</label><br />
-    @Html.TextBoxFor(m => m.Telefon)<br /><br />
+    <label>Datum rođenja:</label><br />
+    @Html.TextBoxFor(m => m.DatumRodjenja, "{0:yyyy-MM-dd}", new { type = "date" })<br /><br />
 
     <button type="submit">Registruj se</button>
 </form>

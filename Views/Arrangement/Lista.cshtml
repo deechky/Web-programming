@@ -6,31 +6,68 @@
 
 <h2>Lista aranžmana</h2>
 
+@if (Session["User"] != null && ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
+{
+    <p>@Html.ActionLink("➕ Dodaj novi aranžman", "Dodaj", "Arrangement")</p>
+}
+
 <table class="table table-bordered">
     <thead>
         <tr>
             <th>Naziv</th>
-            <th>Tip</th>
+            <th>Tip aranžmana</th>
+            <th>Tip prevoza</th>
             <th>Lokacija</th>
-            <th>Datum polaska</th>
-            <th>Datum povratka</th>
-            <th>Prevoz</th>
-            <th>Cena (€)</th>
+            <th>Datum početka</th>
+            <th>Datum završetka</th>
+            <th>Maksimalan broj putnika</th>
+            <th>Opis</th>
+            <th>Program</th>
+            <th>Poster</th>
+
+            @* Dodaj kolonu Akcije samo za menadžera *@
+            @if (Session["User"] != null && ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
+            {
+                <th>Akcije</th>
+            }
         </tr>
     </thead>
     <tbody>
-        @foreach (var aranzman in Model)
+        @foreach (var aranzman in Model.Where(a => !a.Obrisan))
         {
             <tr>
                 <td>
-                    @Html.ActionLink(aranzman.Naziv, "Detalji", "Arrangement", new { id = aranzman.Id }, null)
+                    @Html.ActionLink(
+                        linkText: aranzman.Naziv,
+                        actionName: "Detalji",
+                        controllerName: "Arrangement",
+                        routeValues: new { id = aranzman.Id },
+                        htmlAttributes: null
+                    )
                 </td>
                 <td>@aranzman.Tip</td>
-                <td>@aranzman.Lokacija</td>
-                <td>@aranzman.DatumPolaska.ToShortDateString()</td>
-                <td>@aranzman.DatumPovratka.ToShortDateString()</td>
                 <td>@aranzman.Prevoz</td>
-                <td>@aranzman.Cena</td>
+                <td>@aranzman.Lokacija</td>
+                <td>@aranzman.DatumPocetka.ToString("dd/MM/yyyy")</td>
+                <td>@aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</td>
+                <td>@aranzman.MaksimalanBrojPutnika</td>
+                <td>@aranzman.Opis</td>
+                <td>@aranzman.Program</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(aranzman.Poster))
+                    {
+                        <img src="~/Content/Posters/@aranzman.Poster" alt="Poster" style="max-width:100px" />
+                    }
+                </td>
+
+                @* Akcije za menadžera *@
+                @if (Session["User"] != null && ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
+                {
+                    <td>
+                        @Html.ActionLink("Izmeni", "Izmeni", "Arrangement", new { id = aranzman.Id }, null) |
+                        @Html.ActionLink("Obriši", "Obrisi", "Arrangement", new { id = aranzman.Id }, null)
+                    </td>
+                }
             </tr>
         }
     </tbody>

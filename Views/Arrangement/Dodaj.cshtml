@@ -1,0 +1,63 @@
+﻿@model TuristickaAgencija.Models.ArrangementModel
+
+@{
+    ViewBag.Title = "Dodaj aranžman";
+}
+
+<h2>Dodaj aranžman</h2>
+
+@using (Html.BeginForm("Dodaj", "Arrangement", FormMethod.Post))
+{
+    <div>
+        <label>Naziv:</label>
+        @Html.TextBoxFor(m => m.Naziv, new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Tip aranžmana:</label>
+        @Html.TextBoxFor(m => m.Tip, new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Tip prevoza:</label>
+        @Html.TextBoxFor(m => m.Prevoz, new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Lokacija:</label>
+        @Html.TextBoxFor(m => m.Lokacija, new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Datum početka putovanja:</label>
+        @Html.TextBoxFor(m => m.DatumPocetka, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Datum završetka putovanja:</label>
+        @Html.TextBoxFor(m => m.DatumZavrsetka, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Maksimalan broj putnika:</label>
+        @Html.TextBoxFor(m => m.MaksimalanBrojPutnika, new { type = "number", min = "1", @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Opis aranžmana:</label>
+        @Html.TextAreaFor(m => m.Opis, new { rows = 3, cols = 40, @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Program putovanja:</label>
+        @Html.TextAreaFor(m => m.Program, new { rows = 3, cols = 40, @class = "form-control" })
+    </div>
+
+    <div>
+        <label>Poster (naziv fajla ili URL slike):</label>
+        @Html.TextBoxFor(m => m.Poster, new { @class = "form-control" })
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Sačuvaj</button>
+}

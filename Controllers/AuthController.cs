@@ -14,7 +14,26 @@ namespace TuristickaAgencija.Controllers
         private List<UserModel> UcitajKorisnike()
         {
             var json = System.IO.File.ReadAllText(korisniciPath);
-            return JsonConvert.DeserializeObject<List<UserModel>>(json);
+
+            // 🔹 Ovde kažemo da očekujemo dd/MM/yyyy format
+            var settings = new JsonSerializerSettings
+            {
+                DateFormatString = "dd/MM/yyyy"
+            };
+
+            return JsonConvert.DeserializeObject<List<UserModel>>(json, settings);
+        }
+
+        private void SacuvajKorisnike(List<UserModel> korisnici)
+        {
+            var settings = new JsonSerializerSettings
+            {
+                Formatting = Formatting.Indented,
+                DateFormatString = "dd/MM/yyyy"
+            };
+
+            var json = JsonConvert.SerializeObject(korisnici, settings);
+            System.IO.File.WriteAllText(korisniciPath, json);
         }
 
         // GET: Login stranica
@@ -61,25 +80,20 @@ namespace TuristickaAgencija.Controllers
         {
             var korisnici = UcitajKorisnike();
 
-            // provera da li vec postoji korisnicko ime
             if (korisnici.Any(u => u.KorisnickoIme == noviKorisnik.KorisnickoIme))
             {
                 ViewBag.Error = "Korisničko ime već postoji!";
                 return View();
             }
 
-            // nova registracija uvek dobija ulogu Turista
             noviKorisnik.Uloga = Uloga.Turista;
+            noviKorisnik.KreiraniAranzmani = new List<ArrangementModel>();
 
-            // dodaj u listu i sacuvaj u JSON
             korisnici.Add(noviKorisnik);
-            var json = JsonConvert.SerializeObject(korisnici, Formatting.Indented);
-            System.IO.File.WriteAllText(korisniciPath, json);
+            SacuvajKorisnike(korisnici);
 
-            // automatski loguj korisnika posle registracije
             Session["User"] = noviKorisnik;
             return RedirectToAction("Index", "Home");
         }
-
     }
 }

@@ -1,0 +1,38 @@
+﻿@model TuristickaAgencija.Models.AccommodationModel
+
+<h2>Izmeni smeštaj</h2>
+
+@using (Html.BeginForm("Izmeni", "Accommodation", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.Id)
+
+    <label>Tip smeštaja:</label>
+    @Html.TextBoxFor(m => m.Tip)
+    <br />
+
+    <label>Naziv:</label>
+    @Html.TextBoxFor(m => m.Naziv)
+    <br />
+
+    <label>Broj zvezdica:</label>
+    @Html.TextBoxFor(m => m.BrojZvezdica)
+    <br />
+
+    <label>Bazen:</label>
+    @Html.CheckBoxFor(m => m.Bazen)
+    <br />
+
+    <label>Spa centar:</label>
+    @Html.CheckBoxFor(m => m.SpaCentar)
+    <br />
+
+    <label>Prilagođeno invaliditetu:</label>
+    @Html.CheckBoxFor(m => m.InvaliditetPrilagodjeno)
+    <br />
+
+    <label>Wifi:</label>
+    @Html.CheckBoxFor(m => m.Wifi)
+    <br />
+
+    <button type="submit">Sačuvaj izmene</button>
+}

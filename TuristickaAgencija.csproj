@@ -126,7 +126,10 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\AccommodationModel.cs" />
+    <Compile Include="Models\AccommodationUnitModel.cs" />
     <Compile Include="Models\ArrangementModel.cs" />
+    <Compile Include="Models\UnitModel.cs" />
     <Compile Include="Models\UserModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -187,6 +190,10 @@
     <Content Include="Views\Auth\Register.cshtml" />
     <Content Include="Views\Arrangement\Lista.cshtml" />
     <Content Include="Views\Arrangement\Detalji.cshtml" />
+    <Content Include="Views\Arrangement\Dodaj.cshtml" />
+    <Content Include="Views\Arrangement\Izmeni.cshtml" />
+    <Content Include="Views\Arrangement\Obrisi.cshtml" />
+    <Content Include="Views\Izmeni.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

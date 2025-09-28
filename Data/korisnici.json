@@ -1,47 +1,57 @@
 [
   {
-    "KorisnickoIme": "dajanaftn",
-    "Lozinka": "dajanaftn",
+    "KorisnickoIme": "admin",
+    "Lozinka": "admin",
     "Ime": "Dajana",
     "Prezime": "Bulic",
-    "Email": "bulic.dajanaaa@gmail.com",
-    "Telefon": "062721705",
-    "Uloga": 0
+    "Pol": 1,
+    "Email": "bulicdajanaaa@gmail.com",
+    "DatumRodjenja": "15/05/1995",
+    "Uloga": 0,
+    "KreiraniAranzmani": []
   },
   {
-    "KorisnickoIme": "menadzer1",
-    "Lozinka": "menadzer1",
+    "KorisnickoIme": "menadzer",
+    "Lozinka": "menadzer",
+    "Ime": "Mika",
+    "Prezime": "Mikic",
+    "Pol": 0,
+    "Email": "mika@gmail.com",
+    "DatumRodjenja": "20/10/1988",
+    "Uloga": 1,
+    "KreiraniAranzmani": []
+  },
+  {
+    "KorisnickoIme": "turista",
+    "Lozinka": "turista",
     "Ime": "Pera",
     "Prezime": "Peric",
-    "Email": "menadzer@agencija.com",
-    "Telefon": "060123456",
-    "Uloga": 1
+    "Pol": 0,
+    "Email": "pera@gmail.com",
+    "DatumRodjenja": "20/10/1988",
+    "Uloga": 2,
+    "KreiraniAranzmani": []
   },
   {
-    "KorisnickoIme": "turista1",
-    "Lozinka": "turista1",
-    "Ime": "Ana",
-    "Prezime": "Anić",
-    "Email": "turista@agencija.com",
-    "Telefon": "060333333",
-    "Uloga": 2
+    "KorisnickoIme": "a",
+    "Lozinka": "a",
+    "Ime": "a",
+    "Prezime": "a",
+    "Pol": 0,
+    "Email": "aaa@gmail.com",
+    "DatumRodjenja": "02/09/2025",
+    "Uloga": 2,
+    "KreiraniAranzmani": []
   },
   {
     "KorisnickoIme": "turista2",
-    "Lozinka": "turista2",
-    "Ime": "Mirko",
-    "Prezime": "Mirkic",
-    "Email": "mirko123@gmail.com",
-    "Telefon": "067989807",
-    "Uloga": 2
-  },
-  {
-    "KorisnickoIme": "aaa",
-    "Lozinka": "aaaaa",
-    "Ime": "aaaaa",
-    "Prezime": "aaaa",
-    "Email": "aaa@gmail.com",
-    "Telefon": "060111111",
-    "Uloga": 2
+    "Lozinka": "menadzer1",
+    "Ime": "a",
+    "Prezime": "proba",
+    "Pol": 0,
+    "Email": "menadzer1",
+    "DatumRodjenja": "01/10/2025",
+    "Uloga": 2,
+    "KreiraniAranzmani": []
   }
 ]
