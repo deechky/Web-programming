@@ -1,0 +1,38 @@
+[
+  {
+    "Id": 1,
+    "Turista": "turista",
+    "ArrangementId": 1,
+    "SmestajId": 1,
+    "JedinicaId": 1,
+    "Status": 1,
+    "DatumRezervacije": "2025-09-29T14:37:22.4682906+02:00"
+  },
+  {
+    "Id": 2,
+    "Turista": "turista",
+    "ArrangementId": 1,
+    "SmestajId": 2,
+    "JedinicaId": 3,
+    "Status": 1,
+    "DatumRezervacije": "2025-09-29T14:54:23.6662127+02:00"
+  },
+  {
+    "Id": 3,
+    "Turista": "turista",
+    "ArrangementId": 1,
+    "SmestajId": 1,
+    "JedinicaId": 1,
+    "Status": 1,
+    "DatumRezervacije": "2025-09-29T17:07:50.8249462+02:00"
+  },
+  {
+    "Id": 4,
+    "Turista": "turista",
+    "ArrangementId": 1,
+    "SmestajId": 1,
+    "JedinicaId": 1,
+    "Status": 0,
+    "DatumRezervacije": "2025-09-29T17:22:54.0729173+02:00"
+  }
+]

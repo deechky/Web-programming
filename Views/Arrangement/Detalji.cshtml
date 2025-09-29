@@ -33,10 +33,9 @@
 {
     <h3>Smeštaji</h3>
 
-    foreach (var smestaj in Model.Smestaji)
+    @* Filtriramo direktno u foreach da ne koristimo continue u Razor-u *@
+    foreach (var smestaj in Model.Smestaji.Where(s => s != null && !s.Obrisan))
     {
-        if (smestaj == null || smestaj.Obrisan) { continue; }
-
         <div style="margin:10px; padding:10px; border:1px solid #ccc;">
             <p><b>Naziv:</b> @smestaj.Naziv</p>
             <p><b>Tip:</b> @smestaj.Tip</p>
@@ -51,69 +50,91 @@
                  ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
             {
                 <p>
-                    @Html.ActionLink("✏ Izmeni smeštaj", "IzmeniSmestaj", "Arrangement", new { arrangementId = Model.Id, smestajId = smestaj.Id }, null)
+                    @Html.ActionLink("✏ Izmeni smeštaj", "IzmeniSmestaj", "Arrangement",
+                        new { arrangementId = Model.Id, smestajId = smestaj.Id }, null)
                     |
-                    @Html.ActionLink("🗑 Obriši smeštaj", "ObrisiSmestaj", "Arrangement", new { arrangementId = Model.Id, smestajId = smestaj.Id }, null)
+                    @Html.ActionLink("🗑 Obriši smeštaj", "ObrisiSmestaj", "Arrangement",
+                        new { arrangementId = Model.Id, smestajId = smestaj.Id }, null)
                 </p>
             }
 
             @* Jedinice *@
-            var imaJedinica = (smestaj.Jedinice != null && smestaj.Jedinice.Count > 0);
-            if (imaJedinica)
+            @{
+                var imaJedinica = (smestaj.Jedinice != null && smestaj.Jedinice.Count > 0);
+            }
+            @if (imaJedinica)
             {
-            <h4>Smeštajne jedinice</h4>
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>Broj gostiju</th>
-                        <th>Ljubimci</th>
-                        <th>Cena</th>
-                        <th>Status</th>
-                        @if (Session["User"] != null &&
-                             ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
-                        {
+                <h4>Smeštajne jedinice</h4>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Broj gostiju</th>
+                            <th>Ljubimci</th>
+                            <th>Cena</th>
+                            <th>Status</th>
                             <th>Akcije</th>
-                        }
-                    </tr>
-                </thead>
-                <tbody>
-                    @{
-                        foreach (var j in smestaj.Jedinice)
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var j in smestaj.Jedinice.Where(x => x != null && !x.Obrisan))
                         {
-                            if (j == null || j.Obrisan) { continue; }
                             <tr>
                                 <td>@j.DozvoljenBrojGostiju</td>
                                 <td>@(j.DozvoljeniLjubimci ? "Da" : "Ne")</td>
                                 <td>@j.Cena</td>
                                 <td>@(j.Rezervisana ? "Zauzeta" : "Slobodna")</td>
 
-                                @if (Session["User"] != null &&
-                                     ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
-                                {
-                                    <td>
+                                <td>
+                                    @* Menadžer akcije *@
+                                    @if (Session["User"] != null &&
+                                         ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
+                                    {
                                         @Html.ActionLink("✏ Izmeni", "IzmeniJedinicu", "Arrangement",
                                             new { arrangementId = Model.Id, smestajId = smestaj.Id, jedinicaId = j.Id }, null)
-                                        |
+                                        @: |
                                         @Html.ActionLink("🗑 Obriši", "ObrisiJedinicu", "Arrangement",
                                             new { arrangementId = Model.Id, smestajId = smestaj.Id, jedinicaId = j.Id }, null)
-                                    </td>
-                                }
+                                    }
+
+                                    @* Turista akcije *@
+                                    @if (Session["User"] != null &&
+                                         ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Turista)
+                                    {
+                                        if (!j.Rezervisana)
+                                        {
+                                            @Html.ActionLink("✅ Rezerviši", "Rezervisi", "Reservation",
+                                                new { arrangementId = Model.Id, smestajId = smestaj.Id, jedinicaId = j.Id }, null)
+                                        }
+                                        else
+                                        {
+                                            <span style="color:red;">Već zauzeto</span>
+                                        }
+                                    }
+                                </td>
                             </tr>
                         }
-                    }
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
             }
 
             @if (Session["User"] != null &&
                  ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
             {
                 <p>
-                    @Html.ActionLink("➕ Dodaj novu jedinicu", "DodajJedinicu", "Arrangement", new { arrangementId = Model.Id, smestajId = smestaj.Id }, null)
+                    @Html.ActionLink("➕ Dodaj novu jedinicu", "DodajJedinicu", "Arrangement",
+                        new { arrangementId = Model.Id, smestajId = smestaj.Id }, null)
                 </p>
             }
         </div>
-    }
-}
+    } @* ← zatvaranje foreach (smestaj) *@
+} @* ← zatvaranje if (Model.Smestaji != null ...) *@
 
 <p><a href="@Url.Action("Lista","Arrangement")">← Povratak na listu aranžmana</a></p>
+
+@if (Session["User"] != null &&
+     ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Turista)
+{
+    <p>
+        @Html.ActionLink("📋 Pregled mojih rezervacija", "MojeRezervacije", "Reservation", null, new { @class = "btn btn-info" })
+    </p>
+}

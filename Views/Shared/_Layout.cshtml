@@ -18,8 +18,7 @@
             <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
                     <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    
 
                     @if (Session["User"] == null)
                     {
@@ -31,7 +30,19 @@
                         <li>@Html.ActionLink("Odjava", "Logout", "Auth", new { area = "" }, new { @class = "nav-link text-danger" })</li>
                     }
                     <li>@Html.ActionLink("Aranžmani", "Lista", "Arrangement", new { area = "" }, new { @class = "nav-link" })</li>
-    
+
+                    @if (Session["User"] != null)
+                    {
+                        if (((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Turista)
+                        {
+                            <li>@Html.ActionLink("Moje rezervacije", "MojeRezervacije", "Reservation", null, new { @class = "nav-link" })</li>
+                        }
+                        else if (((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
+                        {
+                            <li>@Html.ActionLink("Sve rezervacije", "Lista", "Reservation", null, new { @class = "nav-link" })</li>
+                        }
+                    }
+
 
 
                 </ul>

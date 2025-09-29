@@ -50,7 +50,7 @@ namespace TuristickaAgencija.Controllers
             return View(putovanja);
         }
 
-        public ActionResult Detalji(int id)
+        public ActionResult Detalji(int? id)
         {
             var putovanja = UcitajPutovanja();
             var aranzman = putovanja.FirstOrDefault(a => a.Id == id);

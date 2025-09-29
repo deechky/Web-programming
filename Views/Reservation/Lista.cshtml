@@ -1,0 +1,33 @@
+﻿@model List<TuristickaAgencija.Models.ReservationModel>
+
+@{
+    ViewBag.Title = "Lista rezervacija";
+}
+
+<h2>Lista svih rezervacija</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Turista</th>
+            <th>Aranžman</th>
+            <th>Smeštaj</th>
+            <th>Jedinica</th>
+            <th>Status</th>
+            <th>Datum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Turista</td>
+                <td>@r.ArrangementNaziv</td>
+                <td>@r.SmestajNaziv</td>
+                <td>@r.JedinicaOpis</td>
+                <td>@r.Status</td>
+                <td>@r.DatumRezervacije.ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>

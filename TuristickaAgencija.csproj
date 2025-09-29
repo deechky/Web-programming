@@ -123,12 +123,14 @@
     <Compile Include="Controllers\ArrangementController.cs" />
     <Compile Include="Controllers\AuthController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ReservationController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AccommodationModel.cs" />
     <Compile Include="Models\AccommodationUnitModel.cs" />
     <Compile Include="Models\ArrangementModel.cs" />
+    <Compile Include="Models\ReservationModel.cs" />
     <Compile Include="Models\UnitModel.cs" />
     <Compile Include="Models\UserModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -161,6 +163,7 @@
     <Content Include="Scripts\bootstrap.min.js" />
     <Content Include="Data\korisnici.json" />
     <Content Include="Data\putovanja.json" />
+    <Content Include="Data\rezervacije.json" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -200,6 +203,8 @@
     <Content Include="Views\Arrangement\DodajJedinicu.cshtml" />
     <Content Include="Views\Arrangement\IzmeniJedinicu.cshtml" />
     <Content Include="Views\Arrangement\ObrisiJedinicu.cshtml" />
+    <Content Include="Views\Reservation\Lista.cshtml" />
+    <Content Include="Views\Reservation\MojeRezervacije.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

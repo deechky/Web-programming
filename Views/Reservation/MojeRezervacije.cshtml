@@ -1,0 +1,92 @@
+﻿@model List<TuristickaAgencija.Models.ReservationModel>
+
+@{
+    ViewBag.Title = "Moje rezervacije";
+    var aktivne = Model.Where(r => r.Status == TuristickaAgencija.Models.RezervacijaStatus.Aktivna
+                                && r.DatumRezervacije >= DateTime.Now.AddMonths(-1)).ToList();
+    var istorija = Model.Where(r => r.Status == TuristickaAgencija.Models.RezervacijaStatus.Otkazana
+                                 || r.DatumRezervacije < DateTime.Now).ToList();
+}
+
+<h2>Moje rezervacije</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<h3>Aktivne rezervacije</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Aranžman</th>
+            <th>Smeštaj</th>
+            <th>Jedinica</th>
+            <th>Status</th>
+            <th>Datum rezervacije</th>
+            <th>Akcije</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (aktivne.Any())
+        {
+            foreach (var r in aktivne)
+            {
+                <tr>
+                    <td>@r.ArrangementNaziv</td>
+                    <td>@r.SmestajNaziv</td>
+                    <td>@r.JedinicaOpis</td>
+                    <td><span class="text-success">@r.Status</span></td>
+                    <td>@r.DatumRezervacije.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        @Html.ActionLink("❌ Otkazi", "Otkazi", "Reservation",
+                            new { id = r.Id }, new { @class = "btn btn-danger btn-sm" })
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">Nemate aktivnih rezervacija.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<h3>Istorija rezervacija</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Aranžman</th>
+            <th>Smeštaj</th>
+            <th>Jedinica</th>
+            <th>Status</th>
+            <th>Datum rezervacije</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (istorija.Any())
+        {
+            foreach (var r in istorija)
+            {
+                <tr class="@(r.Status == TuristickaAgencija.Models.RezervacijaStatus.Otkazana ? "table-warning" : "table-secondary")">
+                    <td>@r.ArrangementNaziv</td>
+                    <td>@r.SmestajNaziv</td>
+                    <td>@r.JedinicaOpis</td>
+                    <td>@r.Status</td>
+                    <td>@r.DatumRezervacije.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">Nemate prethodnih ili otkazanih rezervacija.</td>
+            </tr>
+        }
+    </tbody>
+</table>
