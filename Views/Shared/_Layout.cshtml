@@ -3,57 +3,60 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - My ASP.NET Application</title>
+    <title>@ViewBag.Title - Turistička agencija</title>
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
+
+    <!-- Bootstrap ikone -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-4 shadow-sm">
         <div class="container">
-            @Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
+            @Html.ActionLink("Turistička agencija", "Lista", "Arrangement", null, new { @class = "navbar-brand fw-bold" })
+
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    
+
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-end">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        @Html.ActionLink("Aranžmani", "Lista", "Arrangement", null, new { @class = "nav-link" })
+                    </li>
 
                     @if (Session["User"] == null)
                     {
-                        <li>@Html.ActionLink("Prijava", "Login", "Auth", new { area = "" }, new { @class = "nav-link text-success" })</li>
-                        <li>@Html.ActionLink("Registracija", "Register", "Auth", new { area = "" }, new { @class = "nav-link text-info" })</li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Prijava", "Login", "Auth", null, new { @class = "nav-link text-success" })
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Registracija", "Register", "Auth", null, new { @class = "nav-link text-info" })
+                        </li>
                     }
                     else
                     {
-                        <li>@Html.ActionLink("Odjava", "Logout", "Auth", new { area = "" }, new { @class = "nav-link text-danger" })</li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("Profil", "User")" class="nav-link">
+                                <i class="bi bi-person-circle"></i> Moj profil
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink("Odjava", "Logout", "Auth", null, new { @class = "nav-link text-danger" })
+                        </li>
                     }
-                    <li>@Html.ActionLink("Aranžmani", "Lista", "Arrangement", new { area = "" }, new { @class = "nav-link" })</li>
-
-                    @if (Session["User"] != null)
-                    {
-                        if (((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Turista)
-                        {
-                            <li>@Html.ActionLink("Moje rezervacije", "MojeRezervacije", "Reservation", null, new { @class = "nav-link" })</li>
-                        }
-                        else if (((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
-                        {
-                            <li>@Html.ActionLink("Sve rezervacije", "Lista", "Reservation", null, new { @class = "nav-link" })</li>
-                        }
-                    }
-
-
-
                 </ul>
             </div>
         </div>
     </nav>
+
     <div class="container body-content">
         @RenderBody()
         <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+        <footer class="text-center text-muted">
+            <p>&copy; @DateTime.Now.Year - Turistička agencija</p>
         </footer>
     </div>
 

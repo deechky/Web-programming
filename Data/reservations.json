@@ -32,7 +32,16 @@
     "ArrangementId": 1,
     "SmestajId": 1,
     "JedinicaId": 1,
-    "Status": 0,
+    "Status": 1,
     "DatumRezervacije": "2025-09-29T17:22:54.0729173+02:00"
+  },
+  {
+    "Id": 5,
+    "Turista": "turista",
+    "ArrangementId": 1,
+    "SmestajId": 2,
+    "JedinicaId": 3,
+    "Status": 0,
+    "DatumRezervacije": "2025-09-29T22:48:40.3865875+02:00"
   }
 ]

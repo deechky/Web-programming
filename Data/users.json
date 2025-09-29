@@ -1,0 +1,18 @@
+﻿[
+	{
+		"KorisnickoIme": "pera",
+		"Ime": "Pera",
+		"Prezime": "Peric",
+		"Email": "pera@example.com",
+		"Lozinka": "123",
+		"Uloga": 0
+	},
+	{
+		"KorisnickoIme": "admin",
+		"Ime": "Mika",
+		"Prezime": "Mikic",
+		"Email": "mika@example.com",
+		"Lozinka": "admin",
+		"Uloga": 1
+	}
+]

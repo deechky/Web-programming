@@ -6,7 +6,7 @@
     "Prezime": "Bulic",
     "Pol": 1,
     "Email": "bulicdajanaaa@gmail.com",
-    "DatumRodjenja": "15/05/1995",
+    "DatumRodjenja": "1995-05-15T00:00:00",
     "Uloga": 0,
     "KreiraniAranzmani": []
   },
@@ -17,7 +17,7 @@
     "Prezime": "Mikic",
     "Pol": 0,
     "Email": "mika@gmail.com",
-    "DatumRodjenja": "20/10/1988",
+    "DatumRodjenja": "2003-10-01T00:00:00",
     "Uloga": 1,
     "KreiraniAranzmani": []
   },
@@ -28,7 +28,7 @@
     "Prezime": "Peric",
     "Pol": 0,
     "Email": "pera@gmail.com",
-    "DatumRodjenja": "20/10/1988",
+    "DatumRodjenja": "0001-01-01T00:00:00",
     "Uloga": 2,
     "KreiraniAranzmani": []
   },
@@ -39,7 +39,7 @@
     "Prezime": "a",
     "Pol": 0,
     "Email": "aaa@gmail.com",
-    "DatumRodjenja": "02/09/2025",
+    "DatumRodjenja": "1999-09-20T00:00:00",
     "Uloga": 2,
     "KreiraniAranzmani": []
   },
@@ -50,7 +50,7 @@
     "Prezime": "proba",
     "Pol": 0,
     "Email": "menadzer1",
-    "DatumRodjenja": "01/10/2025",
+    "DatumRodjenja": "2003-08-12T00:00:00",
     "Uloga": 2,
     "KreiraniAranzmani": []
   }
