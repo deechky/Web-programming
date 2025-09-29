@@ -1,0 +1,19 @@
+﻿@model TuristickaAgencija.Models.AccommodationModel
+
+@{
+    ViewBag.Title = "Obriši smeštaj";
+}
+
+<h2>Brisanje smeštaja</h2>
+
+<p>Da li ste sigurni da želite da obrišete smeštaj <b>@Model.Naziv</b>?</p>
+
+@using (Html.BeginForm("ObrisiSmestaj", "Arrangement", FormMethod.Post))
+{
+    @Html.Hidden("arrangementId", (int)ViewBag.ArrangementId)
+    @Html.Hidden("smestajId", Model.Id)
+
+    <button type="submit">Obriši</button>
+    <a href="@Url.Action("Detalji", "Arrangement", new { id = ViewBag.ArrangementId })">Otkaži</a>
+}
+

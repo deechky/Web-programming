@@ -194,6 +194,12 @@
     <Content Include="Views\Arrangement\Izmeni.cshtml" />
     <Content Include="Views\Arrangement\Obrisi.cshtml" />
     <Content Include="Views\Izmeni.cshtml" />
+    <Content Include="Views\Arrangement\DodajSmestaj.cshtml" />
+    <Content Include="Views\Arrangement\IzmeniSmestaj.cshtml" />
+    <Content Include="Views\Arrangement\ObrisiSmestaj.cshtml" />
+    <Content Include="Views\Arrangement\DodajJedinicu.cshtml" />
+    <Content Include="Views\Arrangement\IzmeniJedinicu.cshtml" />
+    <Content Include="Views\Arrangement\ObrisiJedinicu.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

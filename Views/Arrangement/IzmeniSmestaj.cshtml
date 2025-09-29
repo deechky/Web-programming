@@ -1,0 +1,44 @@
+﻿@model TuristickaAgencija.Models.AccommodationModel
+
+@{
+    ViewBag.Title = "Izmeni smeštaj";
+}
+
+<h2>Izmeni smeštaj</h2>
+
+@using (Html.BeginForm("IzmeniSmestaj", "Arrangement", FormMethod.Post))
+{
+    @Html.Hidden("arrangementId", (int)ViewBag.ArrangementId)
+    @Html.HiddenFor(m => m.Id)
+
+    <label>Naziv:</label>
+    @Html.TextBoxFor(m => m.Naziv)
+    <br />
+
+    <label>Tip:</label>
+    @Html.TextBoxFor(m => m.Tip)
+    <br />
+
+    <label>Broj zvezdica:</label>
+    @Html.TextBoxFor(m => m.BrojZvezdica, new { type = "number", min = "1", max = "5" })
+    <br />
+
+    <label>Bazen:</label>
+    @Html.CheckBoxFor(m => m.Bazen)
+    <br />
+
+    <label>Spa centar:</label>
+    @Html.CheckBoxFor(m => m.SpaCentar)
+    <br />
+
+    <label>Prilagođeno invaliditetu:</label>
+    @Html.CheckBoxFor(m => m.InvaliditetPrilagodjeno)
+    <br />
+
+    <label>Wifi:</label>
+    @Html.CheckBoxFor(m => m.Wifi)
+    <br />
+
+    <button type="submit">Sačuvaj izmene</button>
+    <a href="@Url.Action("Detalji", "Arrangement", new { id = ViewBag.ArrangementId })">Otkaži</a>
+}

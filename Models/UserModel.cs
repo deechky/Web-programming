@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using System;
 using System.Collections.Generic;
 
@@ -27,6 +28,7 @@ namespace TuristickaAgencija.Models
         public string Email { get; set; }
 
         // Samo DateTime, format će se rešavati prilikom serijalizacije/deserijalizacije
+        [JsonConverter(typeof(IsoDateTimeConverter))]
         public DateTime DatumRodjenja { get; set; }
 
         public Uloga Uloga { get; set; }
