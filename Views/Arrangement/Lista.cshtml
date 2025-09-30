@@ -2,17 +2,50 @@
 
 @{
     ViewBag.Title = "Lista aranžmana";
-} 
+}
 
 <h2>Lista aranžmana</h2>
 
 @if (Session["User"] != null && ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
 {
-    <p>@Html.ActionLink("➕ Dodaj novi aranžman", "Dodaj", "Arrangement")</p>
+    <p>
+        <a class="btn btn-success" href="@Url.Action("Dodaj", "Arrangement")">➕ Dodaj novi aranžman</a>
+    </p>
 }
 
-<table class="table table-bordered">
-    <thead>
+<!-- Globalna pretraga + sortiranje -->
+@using (Html.BeginForm("Lista", "Arrangement", FormMethod.Get))
+{
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <input type="text" name="search" value="@(Request["search"] ?? "")"
+                   class="form-control"
+                   placeholder="Pretraži aranžmane (naziv, tip, prevoz, lokacija, opis)..." />
+        </div>
+        <div class="col-md-4">
+            @Html.DropDownList(
+                "sort",
+                new SelectList(new[]
+                {
+                    new { Value="naziv_asc", Text="Naziv (A-Z)" },
+                    new { Value="naziv_desc", Text="Naziv (Z-A)" },
+                    new { Value="pocetak_asc", Text="Datum početka (najraniji)" },
+                    new { Value="pocetak_desc", Text="Datum početka (najkasniji)" },
+                    new { Value="kraj_asc", Text="Datum završetka (najraniji)" },
+                    new { Value="kraj_desc", Text="Datum završetka (najkasniji)" }
+                }, "Value", "Text", Request["sort"]),
+                "Sortiraj po...",
+                new { @class = "form-control", onchange = "this.form.submit();" }
+            )
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">🔍 Traži</button>
+        </div>
+    </div>
+}
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
         <tr>
             <th>Naziv</th>
             <th>Tip aranžmana</th>
@@ -24,8 +57,6 @@
             <th>Opis</th>
             <th>Program</th>
             <th>Poster</th>
-
-            @* Dodaj kolonu Akcije samo za menadžera *@
             @if (Session["User"] != null && ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
             {
                 <th>Akcije</th>
@@ -37,13 +68,9 @@
         {
             <tr>
                 <td>
-                    @Html.ActionLink(
-                        linkText: aranzman.Naziv,
-                        actionName: "Detalji",
-                        controllerName: "Arrangement",
-                        routeValues: new { id = aranzman.Id },
-                        htmlAttributes: null
-                    )
+                    <a href="@Url.Action("Detalji", "Arrangement", new { id = aranzman.Id })" class="fw-bold">
+                        @aranzman.Naziv
+                    </a>
                 </td>
                 <td>@aranzman.Tip</td>
                 <td>@aranzman.Prevoz</td>
@@ -56,16 +83,14 @@
                 <td>
                     @if (!string.IsNullOrEmpty(aranzman.Poster))
                     {
-                        <img src="~/Content/Posters/@aranzman.Poster" alt="Poster" style="max-width:100px" />
+                        <img src="~/Content/Posters/@aranzman.Poster" alt="Poster" class="img-thumbnail" style="max-width:100px" />
                     }
                 </td>
-
-                @* Akcije za menadžera *@
                 @if (Session["User"] != null && ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
                 {
                     <td>
-                        @Html.ActionLink("Izmeni", "Izmeni", "Arrangement", new { id = aranzman.Id }, null) |
-                        @Html.ActionLink("Obriši", "Obrisi", "Arrangement", new { id = aranzman.Id }, null)
+                        <a href="@Url.Action("Izmeni", "Arrangement", new { id = aranzman.Id })" class="btn btn-sm btn-warning">✏ Izmeni</a>
+                        <a href="@Url.Action("Obrisi", "Arrangement", new { id = aranzman.Id })" class="btn btn-sm btn-danger">🗑 Obriši</a>
                     </td>
                 }
             </tr>

@@ -23,7 +23,6 @@
 
 @if (!string.IsNullOrEmpty(Model.Poster))
 {
-    <h3>Poster</h3>
     <img src="~/Content/Posters/@Model.Poster" style="max-width:300px;" />
 }
 
@@ -31,110 +30,170 @@
 
 @if (Model.Smestaji != null && Model.Smestaji.Count > 0)
 {
-    <h3>Smeštaji</h3>
+    <h3></h3>
 
-    @* Filtriramo direktno u foreach da ne koristimo continue u Razor-u *@
-    foreach (var smestaj in Model.Smestaji.Where(s => s != null && !s.Obrisan))
+    <!-- 🔎 Filteri za smeštaje -->
+    using (Html.BeginForm("Detalji", "Arrangement", FormMethod.Get, new { @class = "mb-4" }))
     {
-        <div style="margin:10px; padding:10px; border:1px solid #ccc;">
-            <p><b>Naziv:</b> @smestaj.Naziv</p>
-            <p><b>Tip:</b> @smestaj.Tip</p>
-            <p><b>Broj zvezdica:</b> @smestaj.BrojZvezdica</p>
-            <p><b>Bazen:</b> @(smestaj.Bazen ? "Da" : "Ne")</p>
-            <p><b>Spa:</b> @(smestaj.SpaCentar ? "Da" : "Ne")</p>
-            <p><b>Invaliditet:</b> @(smestaj.InvaliditetPrilagodjeno ? "Da" : "Ne")</p>
-            <p><b>Wifi:</b> @(smestaj.Wifi ? "Da" : "Ne")</p>
+        <input type="hidden" name="id" value="@Model.Id" />
 
-            @* Akcije nad smeštajem *@
-            @if (Session["User"] != null &&
-                 ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
-            {
-                <p>
-                    @Html.ActionLink("✏ Izmeni smeštaj", "IzmeniSmestaj", "Arrangement",
-                        new { arrangementId = Model.Id, smestajId = smestaj.Id }, null)
-                    |
-                    @Html.ActionLink("🗑 Obriši smeštaj", "ObrisiSmestaj", "Arrangement",
-                        new { arrangementId = Model.Id, smestajId = smestaj.Id }, null)
-                </p>
-            }
+        <div class="row">
+            <div class="col-md-3">
+                <label>Naziv:</label>
+                <input type="text" name="naziv" value="@(Request["naziv"] ?? "")" class="form-control" />
+            </div>
 
-            @* Jedinice *@
-            @{
-                var imaJedinica = (smestaj.Jedinice != null && smestaj.Jedinice.Count > 0);
-            }
-            @if (imaJedinica)
-            {
-                <h4>Smeštajne jedinice</h4>
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Broj gostiju</th>
-                            <th>Ljubimci</th>
-                            <th>Cena</th>
-                            <th>Status</th>
-                            <th>Akcije</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var j in smestaj.Jedinice.Where(x => x != null && !x.Obrisan))
-                        {
-                            <tr>
-                                <td>@j.DozvoljenBrojGostiju</td>
-                                <td>@(j.DozvoljeniLjubimci ? "Da" : "Ne")</td>
-                                <td>@j.Cena</td>
-                                <td>@(j.Rezervisana ? "Zauzeta" : "Slobodna")</td>
+            <div class="col-md-3">
+                <label>Tip smeštaja:</label>
+                <input type="text" name="tip" value="@(Request["tip"] ?? "")" class="form-control" />
+            </div>
 
-                                <td>
-                                    @* Menadžer akcije *@
-                                    @if (Session["User"] != null &&
-                                         ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
-                                    {
-                                        @Html.ActionLink("✏ Izmeni", "IzmeniJedinicu", "Arrangement",
-                                            new { arrangementId = Model.Id, smestajId = smestaj.Id, jedinicaId = j.Id }, null)
-                                        @: |
-                                        @Html.ActionLink("🗑 Obriši", "ObrisiJedinicu", "Arrangement",
-                                            new { arrangementId = Model.Id, smestajId = smestaj.Id, jedinicaId = j.Id }, null)
-                                    }
+            <div class="col-md-2">
+                <label>Zvezdice:</label>
+                @Html.DropDownList("zvezdice", new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Odaberi", Value = "" },
+                    new SelectListItem { Text = "★", Value = "1" },
+                    new SelectListItem { Text = "★★", Value = "2" },
+                    new SelectListItem { Text = "★★★", Value = "3" },
+                    new SelectListItem { Text = "★★★★", Value = "4" },
+                    new SelectListItem { Text = "★★★★★", Value = "5" }
+                }, new { @class = "form-control" })
+            </div>
 
-                                    @* Turista akcije *@
-                                    @if (Session["User"] != null &&
-                                         ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Turista)
-                                    {
-                                        if (!j.Rezervisana)
-                                        {
-                                            @Html.ActionLink("✅ Rezerviši", "Rezervisi", "Reservation",
-                                                new { arrangementId = Model.Id, smestajId = smestaj.Id, jedinicaId = j.Id }, null)
-                                        }
-                                        else
-                                        {
-                                            <span style="color:red;">Već zauzeto</span>
-                                        }
-                                    }
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            }
-
-            @if (Session["User"] != null &&
-                 ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
-            {
-                <p>
-                    @Html.ActionLink("➕ Dodaj novu jedinicu", "DodajJedinicu", "Arrangement",
-                        new { arrangementId = Model.Id, smestajId = smestaj.Id }, null)
-                </p>
-            }
+            <div class="col-md-4">
+                <label>Sortiraj po:</label>
+                @Html.DropDownList("sortSmestaji", new List<SelectListItem>
+                {
+                    new SelectListItem { Text="Naziv (A-Z)", Value="naziv_asc" },
+                    new SelectListItem { Text="Naziv (Z-A)", Value="naziv_desc" },
+                    new SelectListItem { Text="Broj jedinica (rastuce)", Value="jedinice_asc" },
+                    new SelectListItem { Text="Broj jedinica (opadajuce)", Value="jedinice_desc" },
+                    new SelectListItem { Text="Slobodne jedinice (rastuce)", Value="slobodne_asc" },
+                    new SelectListItem { Text="Slobodne jedinice (opadajuce)", Value="slobodne_desc" }
+                }, "Bez sortiranja", new { @class = "form-control" })
+            </div>
         </div>
-    } @* ← zatvaranje foreach (smestaj) *@
-} @* ← zatvaranje if (Model.Smestaji != null ...) *@
+
+        <div class="row mt-2">
+            <div class="col-md-3">
+                <input type="checkbox" name="bazen" value="true" @(Request["bazen"] == "true" ? "checked" : "") /> Bazen
+            </div>
+            <div class="col-md-3">
+                <input type="checkbox" name="spa" value="true" @(Request["spa"] == "true" ? "checked" : "") /> Spa
+            </div>
+            <div class="col-md-3">
+                <input type="checkbox" name="invaliditet" value="true" @(Request["invaliditet"] == "true" ? "checked" : "") /> Invaliditet
+            </div>
+            <div class="col-md-3">
+                <input type="checkbox" name="wifi" value="true" @(Request["wifi"] == "true" ? "checked" : "") /> Wifi
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">🔍 Filtriraj</button>
+            </div>
+        </div>
+    }
+    <h3></h3>
+    <!-- Lista smeštaja u karticama -->
+    <div class="row mt-4">
+        @foreach (var smestaj in Model.Smestaji.Where(s => s != null && !s.Obrisan))
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h4 class="card-title">@smestaj.Naziv</h4>
+                        <p><b>Tip:</b> @smestaj.Tip</p>
+                        <p><b>Zvezdice:</b> @Html.Raw(new string('★', smestaj.BrojZvezdica))</p>
+                        <p><b>Bazen:</b> @(smestaj.Bazen ? "Da" : "Ne")</p>
+                        <p><b>Spa:</b> @(smestaj.SpaCentar ? "Da" : "Ne")</p>
+                        <p><b>Invaliditet:</b> @(smestaj.InvaliditetPrilagodjeno ? "Da" : "Ne")</p>
+                        <p><b>Wifi:</b> @(smestaj.Wifi ? "Da" : "Ne")</p>
+
+                        <!-- Filter za jedinice -->
+                        <!-- Filter za jedinice -->
+                        @using (Html.BeginForm("Detalji", "Arrangement", FormMethod.Get))
+                        {
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <input type="hidden" name="smestajId" value="@smestaj.Id" />
+
+                            <div class="row mb-2">
+                                <div class="col-md-6">
+                                    <input type="number" name="minGostiju" placeholder="Min gostiju" class="form-control" value="@Request["minGostiju"]" />
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="number" name="maxGostiju" placeholder="Max gostiju" class="form-control" value="@Request["maxGostiju"]" />
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-6">
+                                    <label><b>Ljubimci:</b></label><br />
+                                    <label><input type="radio" name="ljubimci" value="true" @(Request["ljubimci"] == "true" ? "checked" : "") /> Da</label>
+                                    <label><input type="radio" name="ljubimci" value="false" @(Request["ljubimci"] == "false" ? "checked" : "") /> Ne</label>
+                                </div>
+
+                                <div class="col-md-6">
+                                    @Html.DropDownList("sortJedinice", new List<SelectListItem>
+                                    {
+                                        new SelectListItem { Text="Broj gostiju (rastuce)", Value="gostiju_asc" },
+                                        new SelectListItem { Text="Broj gostiju (opadajuce)", Value="gostiju_desc" },
+                                        new SelectListItem { Text="Cena (rastuce)", Value="cena_asc" },
+                                        new SelectListItem { Text="Cena (opadajuce)", Value="cena_desc" }
+                                    }, "Bez sortiranja", new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-12 text-end">
+                                    <button type="submit" class="btn btn-secondary btn-sm">🔍 Filtriraj</button>
+                                </div>
+                            </div>
+                        }
+
+
+                        <!-- Jedinice -->
+                        @if (smestaj.Jedinice != null && smestaj.Jedinice.Any(j => !j.Obrisan))
+                        {
+                            <div class="row">
+                                @foreach (var j in smestaj.Jedinice.Where(x => x != null && !x.Obrisan))
+                                {
+                                    <div class="col-md-6 mb-3">
+                                        <div class="border rounded p-2">
+                                            <p><b>Gostiju:</b> @j.DozvoljenBrojGostiju</p>
+                                            <p><b>Ljubimci:</b> @(j.DozvoljeniLjubimci ? "Dozvoljeni" : "Nisu dozvoljeni")</p>
+                                            <p><b>Cena:</b> @j.Cena RSD</p>
+                                            <p>
+                                                <b>Status:</b>
+                                                @if (j.Rezervisana)
+                                                {
+                                                    <span class="text-danger">Zauzeta</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-success">Slobodna</span>
+                                                    if (Session["User"] != null &&
+                                                         ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Turista)
+                                                    {
+                                                        <br />
+                                                        @Html.ActionLink("✅ Rezerviši", "Rezervisi", "Reservation",
+                                                            new { arrangementId = Model.Id, smestajId = smestaj.Id, jedinicaId = j.Id },
+                                                            new { @class = "btn btn-sm btn-outline-primary mt-2" })
+                                                    }
+                                                }
+                                            </p>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
 
 <p><a href="@Url.Action("Lista","Arrangement")">← Povratak na listu aranžmana</a></p>
-
-@if (Session["User"] != null &&
-     ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Turista)
-{
-    <p>
-        @Html.ActionLink("📋 Pregled mojih rezervacija", "MojeRezervacije", "Reservation", null, new { @class = "btn btn-info" })
-    </p>
-}

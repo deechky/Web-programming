@@ -34,32 +34,158 @@ namespace TuristickaAgencija.Controllers
 
         // ================== ARANŽMANI ==================
 
-        public ActionResult Lista(string tip, string lokacija, DateTime? datumPocetka)
+        // ================== ARANŽMANI ==================
+
+        public ActionResult Lista(string search, string sort)
         {
             var putovanja = UcitajPutovanja().Where(p => !p.Obrisan).ToList();
 
-            if (!string.IsNullOrEmpty(tip))
-                putovanja = putovanja.Where(p => p.Tip.ToLower().Contains(tip.ToLower())).ToList();
+            // --- Globalna pretraga ---
+            if (!string.IsNullOrEmpty(search))
+            {
+                string s = search.ToLower();
+                putovanja = putovanja.Where(p =>
+                    (p.Naziv != null && p.Naziv.ToLower().Contains(s)) ||
+                    (p.Tip != null && p.Tip.ToLower().Contains(s)) ||
+                    (p.Prevoz != null && p.Prevoz.ToLower().Contains(s)) ||
+                    (p.Lokacija != null && p.Lokacija.ToLower().Contains(s)) ||
+                    (p.Opis != null && p.Opis.ToLower().Contains(s)) ||
+                    (p.Program != null && p.Program.ToLower().Contains(s))
+                ).ToList();
+            }
 
-            if (!string.IsNullOrEmpty(lokacija))
-                putovanja = putovanja.Where(p => p.Lokacija.ToLower().Contains(lokacija.ToLower())).ToList();
-
-            if (datumPocetka.HasValue)
-                putovanja = putovanja.Where(p => p.DatumPocetka.Date == datumPocetka.Value.Date).ToList();
+            // --- Sortiranje ---
+            switch (sort)
+            {
+                case "naziv_asc":
+                    putovanja = putovanja.OrderBy(p => p.Naziv).ToList();
+                    break;
+                case "naziv_desc":
+                    putovanja = putovanja.OrderByDescending(p => p.Naziv).ToList();
+                    break;
+                case "pocetak_asc":
+                    putovanja = putovanja.OrderBy(p => p.DatumPocetka).ToList();
+                    break;
+                case "pocetak_desc":
+                    putovanja = putovanja.OrderByDescending(p => p.DatumPocetka).ToList();
+                    break;
+                case "kraj_asc":
+                    putovanja = putovanja.OrderBy(p => p.DatumZavrsetka).ToList();
+                    break;
+                case "kraj_desc":
+                    putovanja = putovanja.OrderByDescending(p => p.DatumZavrsetka).ToList();
+                    break;
+                default:
+                    // Podrazumevano: od najskorijih ka najdaljim
+                    putovanja = putovanja.OrderBy(p => p.DatumPocetka).ToList();
+                    break;
+            }
 
             return View(putovanja);
         }
 
-        public ActionResult Detalji(int? id)
+
+
+        public ActionResult Detalji(
+    int? id, // obavezno nullable
+    string naziv,
+    string tip,
+    string zvezdice,
+    string bazen,
+    string spa,
+    string invaliditet,
+    string wifi,
+    int? minGostiju,
+    int? maxGostiju,
+    string ljubimci,
+    string sortSmestaji,
+    string sortJedinice,
+    int? smestajId
+)
         {
+            if (!id.HasValue)
+                return RedirectToAction("Lista"); // ako nema ID, idi nazad na listu
+
             var putovanja = UcitajPutovanja();
-            var aranzman = putovanja.FirstOrDefault(a => a.Id == id);
+            var aranzman = putovanja.FirstOrDefault(a => a.Id == id.Value);
 
             if (aranzman == null)
                 return HttpNotFound();
 
+
+            // ========== FILTERI ZA SMEŠTAJE ==========
+            var smestaji = aranzman.Smestaji?.Where(s => !s.Obrisan).ToList() ?? new List<AccommodationModel>();
+
+            if (!string.IsNullOrEmpty(naziv))
+                smestaji = smestaji.Where(s => s.Naziv.ToLower().Contains(naziv.ToLower())).ToList();
+
+            if (!string.IsNullOrEmpty(tip))
+                smestaji = smestaji.Where(s => s.Tip.ToLower().Contains(tip.ToLower())).ToList();
+
+            if (!string.IsNullOrEmpty(zvezdice) && int.TryParse(zvezdice, out int zv))
+                smestaji = smestaji.Where(s => s.BrojZvezdica == zv).ToList();
+
+            // ✔ CheckBox logika – primeni filter samo ako je čekirano
+            if (bazen == "true")
+                smestaji = smestaji.Where(s => s.Bazen).ToList();
+
+            if (spa == "true")
+                smestaji = smestaji.Where(s => s.SpaCentar).ToList();
+
+            if (invaliditet == "true")
+                smestaji = smestaji.Where(s => s.InvaliditetPrilagodjeno).ToList();
+
+            if (wifi == "true")
+                smestaji = smestaji.Where(s => s.Wifi).ToList();
+
+            // ========== SORTIRANJE SMEŠTAJA ==========
+            switch (sortSmestaji)
+            {
+                case "naziv_asc": smestaji = smestaji.OrderBy(s => s.Naziv).ToList(); break;
+                case "naziv_desc": smestaji = smestaji.OrderByDescending(s => s.Naziv).ToList(); break;
+                case "jedinice_asc": smestaji = smestaji.OrderBy(s => s.Jedinice?.Count ?? 0).ToList(); break;
+                case "jedinice_desc": smestaji = smestaji.OrderByDescending(s => s.Jedinice?.Count ?? 0).ToList(); break;
+                case "slobodne_asc": smestaji = smestaji.OrderBy(s => s.Jedinice?.Count(j => !j.Obrisan && !j.Rezervisana) ?? 0).ToList(); break;
+                case "slobodne_desc": smestaji = smestaji.OrderByDescending(s => s.Jedinice?.Count(j => !j.Obrisan && !j.Rezervisana) ?? 0).ToList(); break;
+            }
+
+            aranzman.Smestaji = smestaji;
+
+            // ========== FILTERI ZA JEDINICE ==========
+            if (smestajId.HasValue)
+            {
+                var smestaj = aranzman.Smestaji.FirstOrDefault(s => s.Id == smestajId.Value);
+                if (smestaj != null && smestaj.Jedinice != null)
+                {
+                    var jedinice = smestaj.Jedinice.Where(j => !j.Obrisan).ToList();
+
+                    if (minGostiju.HasValue)
+                        jedinice = jedinice.Where(j => j.DozvoljenBrojGostiju >= minGostiju.Value).ToList();
+
+                    if (maxGostiju.HasValue)
+                        jedinice = jedinice.Where(j => j.DozvoljenBrojGostiju <= maxGostiju.Value).ToList();
+
+                    if (ljubimci == "true")
+                        jedinice = jedinice.Where(j => j.DozvoljeniLjubimci).ToList();
+
+
+                    // ========== SORTIRANJE JEDINICA ==========
+                    switch (sortJedinice)
+                    {
+                        case "gostiju_asc": jedinice = jedinice.OrderBy(j => j.DozvoljenBrojGostiju).ToList(); break;
+                        case "gostiju_desc": jedinice = jedinice.OrderByDescending(j => j.DozvoljenBrojGostiju).ToList(); break;
+                        case "cena_asc": jedinice = jedinice.OrderBy(j => j.Cena).ToList(); break;
+                        case "cena_desc": jedinice = jedinice.OrderByDescending(j => j.Cena).ToList(); break;
+                    }
+
+                    smestaj.Jedinice = jedinice;
+                }
+            }
+
             return View(aranzman);
         }
+
+
 
         public ActionResult Dodaj()
         {
