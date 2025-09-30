@@ -36,23 +36,49 @@ namespace TuristickaAgencija.Controllers
 
         // ================== ARANŽMANI ==================
 
-        public ActionResult Lista(string search, string sort)
+        public ActionResult Lista(
+    string search,
+    string sort,
+    string tipAranzmana,
+    string prevoz,
+    DateTime? pocetakOd,
+    DateTime? pocetakDo,
+    DateTime? krajOd,
+    DateTime? krajDo
+)
         {
             var putovanja = UcitajPutovanja().Where(p => !p.Obrisan).ToList();
 
-            // --- Globalna pretraga ---
+            // --- Globalna pretraga po nazivu (ako je unet tekst) ---
             if (!string.IsNullOrEmpty(search))
             {
                 string s = search.ToLower();
                 putovanja = putovanja.Where(p =>
-                    (p.Naziv != null && p.Naziv.ToLower().Contains(s)) ||
-                    (p.Tip != null && p.Tip.ToLower().Contains(s)) ||
-                    (p.Prevoz != null && p.Prevoz.ToLower().Contains(s)) ||
-                    (p.Lokacija != null && p.Lokacija.ToLower().Contains(s)) ||
-                    (p.Opis != null && p.Opis.ToLower().Contains(s)) ||
-                    (p.Program != null && p.Program.ToLower().Contains(s))
+                    (p.Naziv != null && p.Naziv.ToLower().Contains(s))
                 ).ToList();
             }
+
+            // --- Filter: Tip aranžmana ---
+            if (!string.IsNullOrEmpty(tipAranzmana))
+                putovanja = putovanja.Where(p => p.Tip != null && p.Tip.Equals(tipAranzmana, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            // --- Filter: Tip prevoza ---
+            if (!string.IsNullOrEmpty(prevoz))
+                putovanja = putovanja.Where(p => p.Prevoz != null && p.Prevoz.Equals(prevoz, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            // --- Filter: Datum početka ---
+            if (pocetakOd.HasValue)
+                putovanja = putovanja.Where(p => p.DatumPocetka >= pocetakOd.Value).ToList();
+
+            if (pocetakDo.HasValue)
+                putovanja = putovanja.Where(p => p.DatumPocetka <= pocetakDo.Value).ToList();
+
+            // --- Filter: Datum završetka ---
+            if (krajOd.HasValue)
+                putovanja = putovanja.Where(p => p.DatumZavrsetka >= krajOd.Value).ToList();
+
+            if (krajDo.HasValue)
+                putovanja = putovanja.Where(p => p.DatumZavrsetka <= krajDo.Value).ToList();
 
             // --- Sortiranje ---
             switch (sort)

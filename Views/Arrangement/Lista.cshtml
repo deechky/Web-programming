@@ -4,96 +4,125 @@
     ViewBag.Title = "Lista aranžmana";
 }
 
-<h2>Lista aranžmana</h2>
+<h2 class="mb-4">🏖 Lista aranžmana</h2>
 
-@if (Session["User"] != null && ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
-{
-    <p>
-        <a class="btn btn-success" href="@Url.Action("Dodaj", "Arrangement")">➕ Dodaj novi aranžman</a>
-    </p>
-}
-
-<!-- Globalna pretraga + sortiranje -->
+<!-- 🔎 Filter panel -->
 @using (Html.BeginForm("Lista", "Arrangement", FormMethod.Get))
 {
-    <div class="row mb-3">
-        <div class="col-md-6">
-            <input type="text" name="search" value="@(Request["search"] ?? "")"
-                   class="form-control"
-                   placeholder="Pretraži aranžmane (naziv, tip, prevoz, lokacija, opis)..." />
-        </div>
-        <div class="col-md-4">
-            @Html.DropDownList(
-                "sort",
-                new SelectList(new[]
-                {
-                    new { Value="naziv_asc", Text="Naziv (A-Z)" },
-                    new { Value="naziv_desc", Text="Naziv (Z-A)" },
-                    new { Value="pocetak_asc", Text="Datum početka (najraniji)" },
-                    new { Value="pocetak_desc", Text="Datum početka (najkasniji)" },
-                    new { Value="kraj_asc", Text="Datum završetka (najraniji)" },
-                    new { Value="kraj_desc", Text="Datum završetka (najkasniji)" }
-                }, "Value", "Text", Request["sort"]),
-                "Sortiraj po...",
-                new { @class = "form-control", onchange = "this.form.submit();" }
-            )
-        </div>
-        <div class="col-md-2">
-            <button type="submit" class="btn btn-primary w-100">🔍 Traži</button>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Filtriraj aranžmane</h5>
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <label>Naziv</label>
+                    <input type="text" name="search" value="@(Request["search"] ?? "")" class="form-control" placeholder="Unesi naziv..." />
+                </div>
+
+                <div class="col-md-3">
+                    <label>Tip aranžmana</label>
+                    @Html.DropDownList("tipAranzmana", new List<SelectListItem>
+                    {
+                        new SelectListItem { Text="Svi", Value="" },
+                        new SelectListItem { Text="Letovanje", Value="Letovanje" },
+                        new SelectListItem { Text="Zimovanje", Value="Zimovanje" },
+                        new SelectListItem { Text="City break", Value="City break" },
+                        new SelectListItem { Text="Krstarenje", Value="Krstarenje" }
+                    }, new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-3">
+                    <label>Tip prevoza</label>
+                    @Html.DropDownList("prevoz", new List<SelectListItem>
+                    {
+                        new SelectListItem { Text="Svi", Value="" },
+                        new SelectListItem { Text="Avion", Value="Avion" },
+                        new SelectListItem { Text="Autobus", Value="Autobus" },
+                        new SelectListItem { Text="Sopstveni", Value="Sopstveni" }
+                    }, new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-3">
+                    <label>Sortiraj po</label>
+                    @Html.DropDownList("sort", new List<SelectListItem>
+                    {
+                        new SelectListItem { Text="Naziv (A-Z)", Value="naziv_asc" },
+                        new SelectListItem { Text="Naziv (Z-A)", Value="naziv_desc" },
+                        new SelectListItem { Text="Datum početka (rastuće)", Value="pocetak_asc" },
+                        new SelectListItem { Text="Datum početka (opadajuće)", Value="pocetak_desc" },
+                        new SelectListItem { Text="Datum završetka (rastuće)", Value="kraj_asc" },
+                        new SelectListItem { Text="Datum završetka (opadajuće)", Value="kraj_desc" }
+                    }, "Bez sortiranja", new { @class = "form-control", onchange = "this.form.submit();" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <label>Početak od</label>
+                    <input type="date" name="pocetakOd" value="@Request["pocetakOd"]" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label>Početak do</label>
+                    <input type="date" name="pocetakDo" value="@Request["pocetakDo"]" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label>Kraj od</label>
+                    <input type="date" name="krajOd" value="@Request["krajOd"]" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label>Kraj do</label>
+                    <input type="date" name="krajDo" value="@Request["krajDo"]" class="form-control" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">🔍 Primeni filtere</button>
         </div>
     </div>
 }
 
-<table class="table table-bordered table-striped">
-    <thead class="table-dark">
-        <tr>
-            <th>Naziv</th>
-            <th>Tip aranžmana</th>
-            <th>Tip prevoza</th>
-            <th>Lokacija</th>
-            <th>Datum početka</th>
-            <th>Datum završetka</th>
-            <th>Maksimalan broj putnika</th>
-            <th>Opis</th>
-            <th>Program</th>
-            <th>Poster</th>
-            @if (Session["User"] != null && ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
-            {
-                <th>Akcije</th>
-            }
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var aranzman in Model.Where(a => !a.Obrisan))
-        {
-            <tr>
-                <td>
-                    <a href="@Url.Action("Detalji", "Arrangement", new { id = aranzman.Id })" class="fw-bold">
-                        @aranzman.Naziv
-                    </a>
-                </td>
-                <td>@aranzman.Tip</td>
-                <td>@aranzman.Prevoz</td>
-                <td>@aranzman.Lokacija</td>
-                <td>@aranzman.DatumPocetka.ToString("dd/MM/yyyy")</td>
-                <td>@aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</td>
-                <td>@aranzman.MaksimalanBrojPutnika</td>
-                <td>@aranzman.Opis</td>
-                <td>@aranzman.Program</td>
-                <td>
-                    @if (!string.IsNullOrEmpty(aranzman.Poster))
-                    {
-                        <img src="~/Content/Posters/@aranzman.Poster" alt="Poster" class="img-thumbnail" style="max-width:100px" />
-                    }
-                </td>
-                @if (Session["User"] != null && ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Menadzer)
+<!-- 📌 Lista aranžmana kao kartice -->
+<div class="row">
+    @foreach (var aranzman in Model.Where(a => !a.Obrisan))
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                @if (!string.IsNullOrEmpty(aranzman.Poster))
                 {
-                    <td>
-                        <a href="@Url.Action("Izmeni", "Arrangement", new { id = aranzman.Id })" class="btn btn-sm btn-warning">✏ Izmeni</a>
-                        <a href="@Url.Action("Obrisi", "Arrangement", new { id = aranzman.Id })" class="btn btn-sm btn-danger">🗑 Obriši</a>
-                    </td>
+                    <img src="~/Content/Posters/@aranzman.Poster"
+                         class="card-img-top rounded-top"
+                         style="height:200px; object-fit:cover;"
+                         alt="Poster" />
                 }
-            </tr>
-        }
-    </tbody>
-</table>
+                else
+                {
+                    <img src="~/Content/Posters/default.jpg"
+                         class="card-img-top rounded-top"
+                         style="height:200px; object-fit:cover;"
+                         alt="Poster" />
+                }
+
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">@aranzman.Naziv</h5>
+
+                    <!-- Badge-ovi -->
+                    <div class="mb-2">
+                        <span class="badge bg-info text-dark me-1">🏷 @aranzman.Tip</span>
+                        <span class="badge bg-secondary me-1">🚌 @aranzman.Prevoz</span>
+                        <span class="badge bg-success">📍 @aranzman.Lokacija</span>
+                    </div>
+
+                    <p class="mb-1"><b>📅 Početak:</b> @aranzman.DatumPocetka.ToString("dd/MM/yyyy")</p>
+                    <p class="mb-1"><b>📅 Kraj:</b> @aranzman.DatumZavrsetka.ToString("dd/MM/yyyy")</p>
+                    <p class="text-muted small">@aranzman.Opis.Substring(0, Math.Min(80, aranzman.Opis.Length))...</p>
+                </div>
+
+                <div class="card-footer bg-white text-center border-0">
+                    <a href="@Url.Action("Detalji", "Arrangement", new { id = aranzman.Id })"
+                       class="btn btn-outline-primary w-100">
+                        ℹ Pogledaj detalje
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

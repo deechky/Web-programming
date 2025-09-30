@@ -45,8 +45,16 @@
 
             <div class="col-md-3">
                 <label>Tip smeštaja:</label>
-                <input type="text" name="tip" value="@(Request["tip"] ?? "")" class="form-control" />
+                @Html.DropDownList("tip", new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Bilo koji", Value = "" },
+                    new SelectListItem { Text = "Hotel", Value = "Hotel" },
+                    new SelectListItem { Text = "Hostel", Value = "Hostel" },
+                    new SelectListItem { Text = "Apartman", Value = "Apartman" },
+                    new SelectListItem { Text = "Vila", Value = "Vila" }
+                }, new { @class = "form-control" })
             </div>
+
 
             <div class="col-md-2">
                 <label>Zvezdice:</label>
