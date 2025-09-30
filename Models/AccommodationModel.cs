@@ -24,5 +24,8 @@ namespace TuristickaAgencija.Models
         {
             Jedinice = new List<AccommodationUnitModel>();
         }
+
+        public List<CommentModel> Komentari { get; set; } = new List<CommentModel>();
+
     }
 }

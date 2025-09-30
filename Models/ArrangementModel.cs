@@ -29,5 +29,6 @@ namespace TuristickaAgencija.Models
         public List<AccommodationModel> Smestaji { get; set; } = new List<AccommodationModel>();
         public bool Obrisan { get; set; } = false;
 
+
     }
 }

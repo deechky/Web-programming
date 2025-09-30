@@ -131,6 +131,7 @@
     <Compile Include="Models\AccommodationModel.cs" />
     <Compile Include="Models\AccommodationUnitModel.cs" />
     <Compile Include="Models\ArrangementModel.cs" />
+    <Compile Include="Models\CommentModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
     <Compile Include="Models\UnitModel.cs" />
     <Compile Include="Models\UserModel.cs" />

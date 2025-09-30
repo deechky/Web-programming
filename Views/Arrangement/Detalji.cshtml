@@ -55,7 +55,6 @@
                 }, new { @class = "form-control" })
             </div>
 
-
             <div class="col-md-2">
                 <label>Zvezdice:</label>
                 @Html.DropDownList("zvezdice", new List<SelectListItem>
@@ -105,6 +104,7 @@
         </div>
     }
     <h3></h3>
+
     <!-- Lista smeštaja u karticama -->
     <div class="row mt-4">
         @foreach (var smestaj in Model.Smestaji.Where(s => s != null && !s.Obrisan))
@@ -120,8 +120,6 @@
                         <p><b>Invaliditet:</b> @(smestaj.InvaliditetPrilagodjeno ? "Da" : "Ne")</p>
                         <p><b>Wifi:</b> @(smestaj.Wifi ? "Da" : "Ne")</p>
 
-                        <!-- Filter za jedinice -->
-                        <!-- Filter za jedinice -->
                         @using (Html.BeginForm("Detalji", "Arrangement", FormMethod.Get))
                         {
                             <input type="hidden" name="id" value="@Model.Id" />
@@ -160,7 +158,6 @@
                                 </div>
                             </div>
                         }
-
 
                         <!-- Jedinice -->
                         @if (smestaj.Jedinice != null && smestaj.Jedinice.Any(j => !j.Obrisan))
@@ -202,6 +199,45 @@
             </div>
         }
     </div>
+}
+
+<hr />
+<h3>Komentari</h3>
+
+@if (Model.Smestaji != null && Model.Smestaji.Count > 0)
+{
+    foreach (var smestaj in Model.Smestaji.Where(s => !s.Obrisan))
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h4 class="card-title">@smestaj.Naziv</h4>
+                <p><b>Tip:</b> @smestaj.Tip</p>
+                <p><b>Zvezdice:</b> @Html.Raw(new string('★', smestaj.BrojZvezdica))</p>
+
+                <!-- Komentari za smeštaj -->
+                <h5>Komentari</h5>
+                @if (smestaj.Komentari != null && smestaj.Komentari.Count > 0)
+                {
+                    foreach (var k in smestaj.Komentari.Where(c => !c.Obrisan))
+                    {
+                        <div class="border rounded p-2 mb-2">
+                            <p><b>@k.Autor</b> (@k.Datum.ToString("dd.MM.yyyy"))</p>
+                            <p>@k.Tekst</p>
+                            <p>Ocena: @Html.Raw(new string('★', k.Ocena))</p>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p>Nema komentara za ovaj smeštaj.</p>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <p>Nema smeštaja za ovaj aranžman.</p>
 }
 
 <p><a href="@Url.Action("Lista","Arrangement")">← Povratak na listu aranžmana</a></p>
