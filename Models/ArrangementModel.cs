@@ -9,22 +9,22 @@ namespace TuristickaAgencija.Models
 {
     public class ArrangementModel
     {
-        public int Id { get; set; }                // jedinstveni ID aranžmana
-        public string Naziv { get; set; }          // naziv aranžmana
-        public string Tip { get; set; }            // tip aranžmana (all inclusive, polupansion...)
-        public string Prevoz { get; set; }         // tip prevoza
-        public string Lokacija { get; set; }       // grad / država / regija
+        public int Id { get; set; }               
+        public string Naziv { get; set; }          
+        public string Tip { get; set; }           
+        public string Prevoz { get; set; }       
+        public string Lokacija { get; set; }      
 
         [JsonConverter(typeof(IsoDateTimeConverter))]
-        public DateTime DatumPocetka { get; set; } // datum početka putovanja
+        public DateTime DatumPocetka { get; set; } 
 
         [JsonConverter(typeof(IsoDateTimeConverter))]
-        public DateTime DatumZavrsetka { get; set; } // datum završetka putovanja
+        public DateTime DatumZavrsetka { get; set; } 
 
-        public int MaksimalanBrojPutnika { get; set; } // broj putnika
-        public string Opis { get; set; }               // opis aranžmana
-        public string Program { get; set; }            // program putovanja
-        public string Poster { get; set; }             // URL ili naziv slike postera
+        public int MaksimalanBrojPutnika { get; set; } 
+        public string Opis { get; set; }              
+        public string Program { get; set; }           
+        public string Poster { get; set; }            
 
         public List<AccommodationModel> Smestaji { get; set; } = new List<AccommodationModel>();
         public bool Obrisan { get; set; } = false;

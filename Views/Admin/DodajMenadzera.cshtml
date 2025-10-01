@@ -1,0 +1,60 @@
+﻿@model TuristickaAgencija.Models.UserModel
+
+@{
+    ViewBag.Title = "Dodaj menadžera";
+}
+
+<h2 class="mb-4">➕ Dodaj novog menadžera</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@using (Html.BeginForm("DodajMenadzera", "Admin", FormMethod.Post))
+{
+    <div class="mb-3">
+        <label>Korisničko ime</label>
+        @Html.TextBoxFor(m => m.KorisnickoIme, new { @class = "form-control", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label>Lozinka</label>
+        @Html.PasswordFor(m => m.Lozinka, new { @class = "form-control", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label>Ime</label>
+        @Html.TextBoxFor(m => m.Ime, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-3">
+        <label>Prezime</label>
+        @Html.TextBoxFor(m => m.Prezime, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-3">
+        <label>Pol</label>
+        @Html.DropDownListFor(m => m.Pol,
+            new SelectList(Enum.GetValues(typeof(TuristickaAgencija.Models.Pol))),
+            "-- Izaberi pol --",
+            new { @class = "form-control" })
+    </div>
+
+    <div class="mb-3">
+        <label>Datum rođenja</label>
+        @Html.TextBoxFor(m => m.DatumRodjenja, new { @type = "date", @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-success">✅ Sačuvaj</button>
+    <a href="@Url.Action("ListaKorisnika","Admin")" class="btn btn-secondary">⬅ Nazad</a>
+}

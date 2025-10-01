@@ -7,18 +7,18 @@ namespace TuristickaAgencija.Models
 {
     public class AccommodationModel
     {
-        public int Id { get; set; }                         // jedinstveni ID smeštaja
-        public string Tip { get; set; }                     // hotel, motel, vila
-        public string Naziv { get; set; }                   // naziv smeštaja
-        public int BrojZvezdica { get; set; }               // broj zvezdica
-        public bool Bazen { get; set; }                     // postojanje bazena
-        public bool SpaCentar { get; set; }                 // postojanje spa centra
-        public bool InvaliditetPrilagodjeno { get; set; }   // prilagođeno osobama sa invaliditetom
-        public bool Wifi { get; set; }                      // postoji wifi
+        public int Id { get; set; }                        
+        public string Tip { get; set; }                    
+        public string Naziv { get; set; }                   
+        public int BrojZvezdica { get; set; }               
+        public bool Bazen { get; set; }                     
+        public bool SpaCentar { get; set; }                 
+        public bool InvaliditetPrilagodjeno { get; set; }   
+        public bool Wifi { get; set; }                      
 
-        public List<AccommodationUnitModel> Jedinice { get; set; } // lista jedinica
+        public List<AccommodationUnitModel> Jedinice { get; set; } 
 
-        public bool Obrisan { get; set; } = false;          // logičko brisanje
+        public bool Obrisan { get; set; } = false;         
 
         public AccommodationModel()
         {

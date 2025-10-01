@@ -21,7 +21,7 @@
 }
 
 
-<!-- 🔎 Filter panel -->
+<!--  Filter panel -->
 @using (Html.BeginForm("Lista", "Arrangement", FormMethod.Get))
 {
     <div class="card shadow-sm mb-4">
@@ -94,7 +94,7 @@
     </div>
 }
 
-<!-- 📌 Lista aranžmana kao kartice -->
+<!-- Lista aranžmana kao kartice -->
 <div class="row">
     @foreach (var aranzman in Model.Where(a => !a.Obrisan))
     {

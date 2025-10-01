@@ -16,9 +16,9 @@ namespace TuristickaAgencija.Models
     public class CommentModel
     {
         public int Id { get; set; }
-        public string Autor { get; set; }   // korisničko ime ili "Anonimni" ako nije prijavljen
+        public string Autor { get; set; }   
         public string Tekst { get; set; }
-        public int Ocena { get; set; }      // 1–5 zvezdica
+        public int Ocena { get; set; }     
 
         [JsonConverter(typeof(IsoDateTimeConverter))]
         public DateTime Datum { get; set; }

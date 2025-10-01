@@ -24,10 +24,7 @@
 
     <div>
         <label>Broj gostiju</label>
-        @* Ako želiš zabranu izmene kod rezervacije budućeg aranžmana, možeš ovde renderovati Hidden i plain text umesto textboxa, npr:
-            if ((bool?)ViewBag.ZabranaBrojaGostiju == true) { @Html.HiddenFor(m => m.DozvoljenBrojGostiju); <p>@Model.DozvoljenBrojGostiju</p> }
-            else { ...textbox... }
-        *@
+       
         @Html.TextBoxFor(m => m.DozvoljenBrojGostiju, new { @type = "number", min = "1" })
     </div>
 

@@ -120,6 +120,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
     <Compile Include="Controllers\ArrangementController.cs" />
     <Compile Include="Controllers\AuthController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -134,7 +135,6 @@
     <Compile Include="Models\CommentModel.cs" />
     <Compile Include="Models\LeaveCommentViewModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
-    <Compile Include="Models\UnitModel.cs" />
     <Compile Include="Models\UserModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -167,7 +167,6 @@
     <Content Include="Data\korisnici.json" />
     <Content Include="Data\putovanja.json" />
     <Content Include="Data\rezervacije.json" />
-    <Content Include="Data\users.json" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -213,6 +212,8 @@
     <Content Include="Views\Reservation\OstaviKomentar.cshtml" />
     <Content Include="Views\Reservation\Detalji.cshtml" />
     <Content Include="Views\Reservation\DetaljiMenadzer.cshtml" />
+    <Content Include="Views\Admin\ListaKorisnika.cshtml" />
+    <Content Include="Views\Admin\DodajMenadzera.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

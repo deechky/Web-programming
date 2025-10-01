@@ -4,7 +4,7 @@ namespace TuristickaAgencija.Models
 {
     public class LeaveCommentViewModel
     {
-        public int RezervacijaId { get; set; }   // ID rezervacije na osnovu koje ostavljamo komentar
+        public int RezervacijaId { get; set; }   
 
         [Required]
         [StringLength(500, ErrorMessage = "Komentar ne može biti duži od 500 karaktera.")]
