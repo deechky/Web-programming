@@ -214,6 +214,7 @@
     <Content Include="Views\Reservation\DetaljiMenadzer.cshtml" />
     <Content Include="Views\Admin\ListaKorisnika.cshtml" />
     <Content Include="Views\Admin\DodajMenadzera.cshtml" />
+    <Content Include="Views\Arrangement\Komentari.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

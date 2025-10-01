@@ -1,0 +1,65 @@
+﻿@model List<(TuristickaAgencija.Models.ArrangementModel, TuristickaAgencija.Models.AccommodationModel, TuristickaAgencija.Models.CommentModel)>
+
+@{
+    ViewBag.Title = "Komentari mojih aranžmana";
+}
+
+<h2>Komentari na moje aranžmane</h2>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Aranžman</th>
+                <th>Smeštaj</th>
+                <th>Autor</th>
+                <th>Tekst</th>
+                <th>Ocena</th>
+                <th>Status</th>
+                <th>Akcija</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var aranzman = item.Item1;
+                var smestaj = item.Item2;
+                var komentar = item.Item3;
+
+                <tr>
+                    <td>@aranzman.Naziv</td>
+                    <td>@smestaj.Naziv</td>
+                    <td>@komentar.Autor</td>
+                    <td>@komentar.Tekst</td>
+                    <td>@Html.Raw(new string('★', komentar.Ocena))</td>
+                    <td>@komentar.Status</td>
+                    <td>
+                        @if (komentar.Status == TuristickaAgencija.Models.StatusKomentara.NaCekanju)
+                        {
+                            @Html.ActionLink("✅ Odobri", "OdobriKomentar", "Arrangement",
+                                new { arrangementId = aranzman.Id, smestajId = smestaj.Id, komentarId = komentar.Id },
+                                new { @class = "btn btn-success btn-sm me-2" })
+
+                            @Html.ActionLink("❌ Odbij", "OdbijKomentar", "Arrangement",
+                                new { arrangementId = aranzman.Id, smestajId = smestaj.Id, komentarId = komentar.Id },
+                                new { @class = "btn btn-danger btn-sm" })
+                        }
+                        else if (komentar.Status == TuristickaAgencija.Models.StatusKomentara.Odbijen)
+                        {
+                            <span class="text-danger">❌ Odbijen</span>
+                        }
+                        else
+                        {
+                            <span class="text-success">✅ Odobren</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted">Nema komentara na tvoje aranžmane.</p>
+}
