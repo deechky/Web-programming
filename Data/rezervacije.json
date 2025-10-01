@@ -27,15 +27,6 @@
 		"DatumRezervacije": "2025-09-25T12:00:00"
 	},
 	{
-		"Id": 4,
-		"Turista": "turista",
-		"ArrangementId": 5,
-		"SmestajId": 15,
-		"JedinicaId": 20,
-		"Status": "Aktivna",
-		"DatumRezervacije": "2025-06-10T11:00:00"
-	},
-	{
 		"Id": 5,
 		"Turista": "marko",
 		"ArrangementId": 4,

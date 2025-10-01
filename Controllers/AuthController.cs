@@ -93,7 +93,7 @@ namespace TuristickaAgencija.Controllers
             SacuvajKorisnike(korisnici);
 
             Session["User"] = noviKorisnik;
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Lista", "Arrangement");
         }
     }
 }

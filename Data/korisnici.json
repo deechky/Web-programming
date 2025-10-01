@@ -53,5 +53,16 @@
     "DatumRodjenja": "2003-08-12T00:00:00",
     "Uloga": 2,
     "KreiraniAranzmani": []
+  },
+  {
+    "KorisnickoIme": "qq",
+    "Lozinka": "q",
+    "Ime": "q",
+    "Prezime": "q",
+    "Pol": 0,
+    "Email": "g",
+    "DatumRodjenja": "2003-12-01T00:00:00",
+    "Uloga": 2,
+    "KreiraniAranzmani": []
   }
 ]

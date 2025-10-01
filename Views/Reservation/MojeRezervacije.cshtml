@@ -15,6 +15,12 @@
         @TempData["Error"]
     </div>
 }
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
 
 @using (Html.BeginForm("MojeRezervacije", "Reservation", FormMethod.Get))
 {

@@ -76,7 +76,7 @@
             "Ocena": 5,
             "Datum": "2025-07-15T00:00:00",
             "Obrisan": false,
-            "Status": 0
+            "Status": 1
           },
           {
             "Id": 2,
@@ -169,7 +169,7 @@
             "Ocena": 5,
             "Datum": "2025-05-10T00:00:00",
             "Obrisan": false,
-            "Status": 0
+            "Status": 1
           },
           {
             "Id": 4,
@@ -239,7 +239,7 @@
             "Ocena": 5,
             "Datum": "2025-08-30T00:00:00",
             "Obrisan": false,
-            "Status": 0
+            "Status": 1
           },
           {
             "Id": 6,
@@ -323,7 +323,7 @@
             "Ocena": 5,
             "Datum": "2025-09-12T00:00:00",
             "Obrisan": false,
-            "Status": 0
+            "Status": 1
           }
         ]
       },
@@ -357,7 +357,7 @@
             "Ocena": 3,
             "Datum": "2025-09-13T00:00:00",
             "Obrisan": false,
-            "Status": 0
+            "Status": 1
           }
         ]
       }
@@ -418,7 +418,7 @@
             "Ocena": 5,
             "Datum": "2025-06-30T00:00:00",
             "Obrisan": false,
-            "Status": 0
+            "Status": 1
           }
         ]
       },
@@ -452,7 +452,7 @@
             "Ocena": 4,
             "Datum": "2025-07-01T00:00:00",
             "Obrisan": false,
-            "Status": 0
+            "Status": 1
           }
         ]
       }
@@ -513,7 +513,7 @@
             "Ocena": 5,
             "Datum": "2025-07-26T00:00:00",
             "Obrisan": false,
-            "Status": 0
+            "Status": 1
           }
         ]
       },
@@ -547,7 +547,7 @@
             "Ocena": 3,
             "Datum": "2025-07-27T00:00:00",
             "Obrisan": false,
-            "Status": 0
+            "Status": 1
           }
         ]
       }
@@ -594,6 +594,66 @@
       }
     ],
     "Obrisan": true,
+    "Kreirao": "menadzer"
+  },
+  {
+    "Id": 11,
+    "Naziv": "Putovanje Zanzibar",
+    "Tip": "All inclusive",
+    "Prevoz": "avion",
+    "Lokacija": "Zanzibar",
+    "DatumPocetka": "2025-09-01T00:00:00",
+    "DatumZavrsetka": "2025-09-10T00:00:00",
+    "MaksimalanBrojPutnika": 2,
+    "Opis": "Neverovatna ponuda",
+    "Program": "1. dan...",
+    "Poster": "zanzibar.jpg",
+    "Smestaji": [
+      {
+        "Id": 1,
+        "Tip": "Hotel",
+        "Naziv": "Hotel Green",
+        "BrojZvezdica": 2,
+        "Bazen": true,
+        "SpaCentar": false,
+        "InvaliditetPrilagodjeno": false,
+        "Wifi": false,
+        "Jedinice": [
+          {
+            "Id": 1,
+            "DozvoljenBrojGostiju": 3,
+            "DozvoljeniLjubimci": true,
+            "Cena": 1000.0,
+            "Rezervisana": false,
+            "Obrisan": false,
+            "ArrangementId": 11,
+            "SmestajId": 1
+          }
+        ],
+        "Obrisan": false,
+        "Komentari": [
+          {
+            "Id": 1,
+            "Autor": "turista",
+            "Tekst": "da",
+            "Ocena": 5,
+            "Datum": "2025-10-01T09:45:34.2317469+02:00",
+            "Obrisan": false,
+            "Status": 1
+          },
+          {
+            "Id": 2,
+            "Autor": "turista",
+            "Tekst": "Odlicno",
+            "Ocena": 5,
+            "Datum": "2025-10-01T09:46:20.15917+02:00",
+            "Obrisan": false,
+            "Status": 0
+          }
+        ]
+      }
+    ],
+    "Obrisan": false,
     "Kreirao": "menadzer"
   }
 ]
