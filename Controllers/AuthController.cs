@@ -52,7 +52,7 @@ namespace TuristickaAgencija.Controllers
             if (user != null)
             {
                 Session["User"] = user;
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Lista", "Arrangement");
             }
             else
             {

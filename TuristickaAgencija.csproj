@@ -132,6 +132,7 @@
     <Compile Include="Models\AccommodationUnitModel.cs" />
     <Compile Include="Models\ArrangementModel.cs" />
     <Compile Include="Models\CommentModel.cs" />
+    <Compile Include="Models\LeaveCommentViewModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
     <Compile Include="Models\UnitModel.cs" />
     <Compile Include="Models\UserModel.cs" />
@@ -209,6 +210,8 @@
     <Content Include="Views\Reservation\Lista.cshtml" />
     <Content Include="Views\Reservation\MojeRezervacije.cshtml" />
     <Content Include="Views\User\Profil.cshtml" />
+    <Content Include="Views\Reservation\OstaviKomentar.cshtml" />
+    <Content Include="Views\Reservation\Detalji.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

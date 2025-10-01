@@ -26,20 +26,25 @@
             "Id": 1,
             "DozvoljenBrojGostiju": 2,
             "DozvoljeniLjubimci": false,
-            "Cena": 300,
+            "Cena": 300.0,
             "Rezervisana": false,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           },
           {
             "Id": 2,
             "DozvoljenBrojGostiju": 3,
             "DozvoljeniLjubimci": true,
-            "Cena": 450,
+            "Cena": 450.0,
             "Rezervisana": true,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
-        "Obrisan": false
+        "Obrisan": false,
+        "Komentari": []
       },
       {
         "Id": 2,
@@ -55,33 +60,44 @@
             "Id": 3,
             "DozvoljenBrojGostiju": 1,
             "DozvoljeniLjubimci": false,
-            "Cena": 50,
+            "Cena": 50.0,
             "Rezervisana": false,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
+        "Obrisan": false,
         "Komentari": [
           {
             "Id": 1,
             "Autor": "Marko",
-            "Datum": "2025-07-15T00:00:00",
             "Tekst": "Fenomenalno iskustvo, grad je prelep!",
             "Ocena": 5,
+            "Datum": "2025-07-15T00:00:00",
             "Obrisan": false
           },
           {
             "Id": 2,
             "Autor": "Ana",
-            "Datum": "2025-07-18T00:00:00",
             "Tekst": "Hotel odličan, ali dosta skup.",
             "Ocena": 4,
+            "Datum": "2025-07-18T00:00:00",
+            "Obrisan": false
+          },
+          {
+            "Id": 3,
+            "Autor": "turista",
+            "Tekst": "Sve pohvale",
+            "Ocena": 5,
+            "Datum": "2025-10-01T01:05:12.5014636+02:00",
             "Obrisan": false
           }
-        ],
-        "Obrisan": false
+        ]
       }
     ],
-    "Obrisan": false
+    "Obrisan": false,
+    "Kreirao": null
   },
   {
     "Id": 2,
@@ -110,12 +126,15 @@
             "Id": 4,
             "DozvoljenBrojGostiju": 2,
             "DozvoljeniLjubimci": false,
-            "Cena": 200,
-            "Rezervisana": false,
-            "Obrisan": false
+            "Cena": 200.0,
+            "Rezervisana": true,
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
-        "Obrisan": false
+        "Obrisan": false,
+        "Komentari": []
       },
       {
         "Id": 4,
@@ -131,33 +150,36 @@
             "Id": 5,
             "DozvoljenBrojGostiju": 1,
             "DozvoljeniLjubimci": false,
-            "Cena": 60,
+            "Cena": 60.0,
             "Rezervisana": true,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
+        "Obrisan": false,
         "Komentari": [
           {
             "Id": 3,
             "Autor": "Jelena",
-            "Datum": "2025-05-10T00:00:00",
             "Tekst": "Pariz je nestvaran, posebno Ajfelova kula noću!",
             "Ocena": 5,
+            "Datum": "2025-05-10T00:00:00",
             "Obrisan": false
           },
           {
             "Id": 4,
             "Autor": "Ivan",
-            "Datum": "2025-05-12T00:00:00",
             "Tekst": "Dobar aranžman, ali vreme je bilo kišovito.",
             "Ocena": 3,
+            "Datum": "2025-05-12T00:00:00",
             "Obrisan": false
           }
-        ],
-        "Obrisan": false
+        ]
       }
     ],
-    "Obrisan": false
+    "Obrisan": false,
+    "Kreirao": null
   },
   {
     "Id": 3,
@@ -186,38 +208,42 @@
             "Id": 6,
             "DozvoljenBrojGostiju": 4,
             "DozvoljeniLjubimci": true,
-            "Cena": 80,
+            "Cena": 80.0,
             "Rezervisana": false,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           },
           {
             "Id": 7,
             "DozvoljenBrojGostiju": 2,
             "DozvoljeniLjubimci": false,
-            "Cena": 50,
+            "Cena": 50.0,
             "Rezervisana": true,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
+        "Obrisan": false,
         "Komentari": [
           {
             "Id": 5,
             "Autor": "Milica",
-            "Datum": "2025-08-30T00:00:00",
             "Tekst": "Budva je bila odlična, plaže i noćni život su top!",
             "Ocena": 5,
+            "Datum": "2025-08-30T00:00:00",
             "Obrisan": false
           },
           {
             "Id": 6,
             "Autor": "Stefan",
-            "Datum": "2025-09-01T00:00:00",
             "Tekst": "Hotel je bio dobar, ali gužva u avgustu ogromna.",
             "Ocena": 4,
+            "Datum": "2025-09-01T00:00:00",
             "Obrisan": false
           }
-        ],
-        "Obrisan": false
+        ]
       },
       {
         "Id": 6,
@@ -233,15 +259,19 @@
             "Id": 8,
             "DozvoljenBrojGostiju": 3,
             "DozvoljeniLjubimci": true,
-            "Cena": 120,
+            "Cena": 120.0,
             "Rezervisana": false,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
-        "Obrisan": false
+        "Obrisan": false,
+        "Komentari": []
       }
     ],
-    "Obrisan": false
+    "Obrisan": false,
+    "Kreirao": null
   },
   {
     "Id": 4,
@@ -270,22 +300,24 @@
             "Id": 9,
             "DozvoljenBrojGostiju": 2,
             "DozvoljeniLjubimci": false,
-            "Cena": 220,
+            "Cena": 220.0,
             "Rezervisana": false,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
+        "Obrisan": false,
         "Komentari": [
           {
             "Id": 7,
             "Autor": "Nikola",
-            "Datum": "2025-09-12T00:00:00",
             "Tekst": "Prelep grad, posebno vožnja brodićem kroz kanale.",
             "Ocena": 5,
+            "Datum": "2025-09-12T00:00:00",
             "Obrisan": false
           }
-        ],
-        "Obrisan": false
+        ]
       },
       {
         "Id": 8,
@@ -301,25 +333,28 @@
             "Id": 10,
             "DozvoljenBrojGostiju": 1,
             "DozvoljeniLjubimci": false,
-            "Cena": 60,
+            "Cena": 60.0,
             "Rezervisana": true,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
+        "Obrisan": false,
         "Komentari": [
           {
             "Id": 8,
             "Autor": "Ivana",
-            "Datum": "2025-09-13T00:00:00",
             "Tekst": "Hostel je bio prosečan, ali lokacija fantastična.",
             "Ocena": 3,
+            "Datum": "2025-09-13T00:00:00",
             "Obrisan": false
           }
-        ],
-        "Obrisan": false
+        ]
       }
     ],
-    "Obrisan": false
+    "Obrisan": false,
+    "Kreirao": null
   },
   {
     "Id": 5,
@@ -348,30 +383,34 @@
             "Id": 20,
             "DozvoljenBrojGostiju": 2,
             "DozvoljeniLjubimci": false,
-            "Cena": 320,
+            "Cena": 320.0,
             "Rezervisana": false,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           },
           {
             "Id": 21,
             "DozvoljenBrojGostiju": 3,
             "DozvoljeniLjubimci": true,
-            "Cena": 450,
+            "Cena": 450.0,
             "Rezervisana": true,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
+        "Obrisan": false,
         "Komentari": [
           {
             "Id": 30,
             "Autor": "Maja",
-            "Datum": "2025-06-30T00:00:00",
             "Tekst": "Hotel u centru je bio fantastičan, sve je blizu.",
             "Ocena": 5,
+            "Datum": "2025-06-30T00:00:00",
             "Obrisan": false
           }
-        ],
-        "Obrisan": false
+        ]
       },
       {
         "Id": 16,
@@ -387,25 +426,28 @@
             "Id": 22,
             "DozvoljenBrojGostiju": 4,
             "DozvoljeniLjubimci": true,
-            "Cena": 180,
+            "Cena": 180.0,
             "Rezervisana": false,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
+        "Obrisan": false,
         "Komentari": [
           {
             "Id": 31,
             "Autor": "Jovan",
-            "Datum": "2025-07-01T00:00:00",
             "Tekst": "Apartman u Trastevere je imao odličnu lokaciju, ali nije bilo bazena.",
             "Ocena": 4,
+            "Datum": "2025-07-01T00:00:00",
             "Obrisan": false
           }
-        ],
-        "Obrisan": false
+        ]
       }
     ],
-    "Obrisan": false
+    "Obrisan": false,
+    "Kreirao": null
   },
   {
     "Id": 6,
@@ -413,8 +455,8 @@
     "Tip": "All inclusive",
     "Prevoz": "Avion",
     "Lokacija": "Barselona, Španija",
-    "DatumPocetka": "2025-07-15T00:00:00",
-    "DatumZavrsetka": "2025-07-25T00:00:00",
+    "DatumPocetka": "2026-07-15T00:00:00",
+    "DatumZavrsetka": "2026-07-25T00:00:00",
     "MaksimalanBrojPutnika": 45,
     "Opis": "Sunce, plaže i Gaudijeva arhitektura.",
     "Program": "Dan 1: Sagrada Familia ... Dan 10: povratak",
@@ -434,30 +476,34 @@
             "Id": 23,
             "DozvoljenBrojGostiju": 2,
             "DozvoljeniLjubimci": false,
-            "Cena": 250,
-            "Rezervisana": false,
-            "Obrisan": false
+            "Cena": 250.0,
+            "Rezervisana": true,
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           },
           {
             "Id": 24,
             "DozvoljenBrojGostiju": 3,
             "DozvoljeniLjubimci": true,
-            "Cena": 320,
+            "Cena": 320.0,
             "Rezervisana": true,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
+        "Obrisan": false,
         "Komentari": [
           {
             "Id": 32,
             "Autor": "Ana",
-            "Datum": "2025-07-26T00:00:00",
             "Tekst": "Hotel na plaži je bio savršen za porodični odmor.",
             "Ocena": 5,
+            "Datum": "2025-07-26T00:00:00",
             "Obrisan": false
           }
-        ],
-        "Obrisan": false
+        ]
       },
       {
         "Id": 18,
@@ -473,24 +519,59 @@
             "Id": 25,
             "DozvoljenBrojGostiju": 1,
             "DozvoljeniLjubimci": false,
-            "Cena": 60,
+            "Cena": 60.0,
             "Rezervisana": false,
-            "Obrisan": false
+            "Obrisan": false,
+            "ArrangementId": 0,
+            "SmestajId": 0
           }
         ],
+        "Obrisan": false,
         "Komentari": [
           {
             "Id": 33,
             "Autor": "Marko",
-            "Datum": "2025-07-27T00:00:00",
             "Tekst": "Hostel je bio pristupačan, ali malo bučan tokom noći.",
             "Ocena": 3,
+            "Datum": "2025-07-27T00:00:00",
             "Obrisan": false
           }
-        ],
-        "Obrisan": false
+        ]
       }
     ],
-    "Obrisan": false
+    "Obrisan": false,
+    "Kreirao": null
+  },
+  {
+    "Id": 8,
+    "Naziv": "aa",
+    "Tip": "a",
+    "Prevoz": "avion",
+    "Lokacija": "a",
+    "DatumPocetka": "2025-11-26T00:00:00",
+    "DatumZavrsetka": "2025-11-01T00:00:00",
+    "MaksimalanBrojPutnika": 1,
+    "Opis": "cc",
+    "Program": "cc",
+    "Poster": "novisad.jpg",
+    "Smestaji": [],
+    "Obrisan": true,
+    "Kreirao": "menadzer"
+  },
+  {
+    "Id": 9,
+    "Naziv": "Hotel Park",
+    "Tip": "Hotel",
+    "Prevoz": "avion",
+    "Lokacija": "Paris",
+    "DatumPocetka": "2025-10-12T00:00:00",
+    "DatumZavrsetka": "2025-10-16T00:00:00",
+    "MaksimalanBrojPutnika": 1,
+    "Opis": "mm",
+    "Program": "mm",
+    "Poster": "novisad.jpg",
+    "Smestaji": [],
+    "Obrisan": false,
+    "Kreirao": null
   }
 ]

@@ -2,6 +2,7 @@
 
 @{
     ViewBag.Title = "Detalji aranžmana";
+    var user = Session["User"] as TuristickaAgencija.Models.UserModel;
 }
 
 <h2>@Model.Naziv</h2>
@@ -28,88 +29,24 @@
 
 <hr />
 
+<h3>Smeštaji</h3>
+
+<!-- Menadžer može dodati novi smeštaj -->
+@if (user != null && user.Uloga == TuristickaAgencija.Models.Uloga.Menadzer &&
+    user.KorisnickoIme == Model.Kreirao)
+{
+    <a class="btn btn-success mb-3"
+       href="@Url.Action("DodajSmestaj", "Arrangement", new { arrangementId = Model.Id })">
+        ➕ Dodaj smeštaj
+    </a>
+}
+
 @if (Model.Smestaji != null && Model.Smestaji.Count > 0)
 {
-    <h3></h3>
-
-    <!-- 🔎 Filteri za smeštaje -->
-    using (Html.BeginForm("Detalji", "Arrangement", FormMethod.Get, new { @class = "mb-4" }))
-    {
-        <input type="hidden" name="id" value="@Model.Id" />
-
-        <div class="row">
-            <div class="col-md-3">
-                <label>Naziv:</label>
-                <input type="text" name="naziv" value="@(Request["naziv"] ?? "")" class="form-control" />
-            </div>
-
-            <div class="col-md-3">
-                <label>Tip smeštaja:</label>
-                @Html.DropDownList("tip", new List<SelectListItem>
-                {
-                    new SelectListItem { Text = "Bilo koji", Value = "" },
-                    new SelectListItem { Text = "Hotel", Value = "Hotel" },
-                    new SelectListItem { Text = "Hostel", Value = "Hostel" },
-                    new SelectListItem { Text = "Apartman", Value = "Apartman" },
-                    new SelectListItem { Text = "Vila", Value = "Vila" }
-                }, new { @class = "form-control" })
-            </div>
-
-            <div class="col-md-2">
-                <label>Zvezdice:</label>
-                @Html.DropDownList("zvezdice", new List<SelectListItem>
-                {
-                    new SelectListItem { Text = "Odaberi", Value = "" },
-                    new SelectListItem { Text = "★", Value = "1" },
-                    new SelectListItem { Text = "★★", Value = "2" },
-                    new SelectListItem { Text = "★★★", Value = "3" },
-                    new SelectListItem { Text = "★★★★", Value = "4" },
-                    new SelectListItem { Text = "★★★★★", Value = "5" }
-                }, new { @class = "form-control" })
-            </div>
-
-            <div class="col-md-4">
-                <label>Sortiraj po:</label>
-                @Html.DropDownList("sortSmestaji", new List<SelectListItem>
-                {
-                    new SelectListItem { Text="Naziv (A-Z)", Value="naziv_asc" },
-                    new SelectListItem { Text="Naziv (Z-A)", Value="naziv_desc" },
-                    new SelectListItem { Text="Broj jedinica (rastuce)", Value="jedinice_asc" },
-                    new SelectListItem { Text="Broj jedinica (opadajuce)", Value="jedinice_desc" },
-                    new SelectListItem { Text="Slobodne jedinice (rastuce)", Value="slobodne_asc" },
-                    new SelectListItem { Text="Slobodne jedinice (opadajuce)", Value="slobodne_desc" }
-                }, "Bez sortiranja", new { @class = "form-control" })
-            </div>
-        </div>
-
-        <div class="row mt-2">
-            <div class="col-md-3">
-                <input type="checkbox" name="bazen" value="true" @(Request["bazen"] == "true" ? "checked" : "") /> Bazen
-            </div>
-            <div class="col-md-3">
-                <input type="checkbox" name="spa" value="true" @(Request["spa"] == "true" ? "checked" : "") /> Spa
-            </div>
-            <div class="col-md-3">
-                <input type="checkbox" name="invaliditet" value="true" @(Request["invaliditet"] == "true" ? "checked" : "") /> Invaliditet
-            </div>
-            <div class="col-md-3">
-                <input type="checkbox" name="wifi" value="true" @(Request["wifi"] == "true" ? "checked" : "") /> Wifi
-            </div>
-        </div>
-
-        <div class="row mt-3">
-            <div class="col-md-2">
-                <button type="submit" class="btn btn-primary w-100">🔍 Filtriraj</button>
-            </div>
-        </div>
-    }
-    <h3></h3>
-
-    <!-- Lista smeštaja u karticama -->
     <div class="row mt-4">
         @foreach (var smestaj in Model.Smestaji.Where(s => s != null && !s.Obrisan))
         {
-            <div class="col-md-4 mb-4">
+            <div class="col-md-6 mb-4">
                 <div class="card shadow-sm">
                     <div class="card-body">
                         <h4 class="card-title">@smestaj.Naziv</h4>
@@ -120,43 +57,24 @@
                         <p><b>Invaliditet:</b> @(smestaj.InvaliditetPrilagodjeno ? "Da" : "Ne")</p>
                         <p><b>Wifi:</b> @(smestaj.Wifi ? "Da" : "Ne")</p>
 
-                        @using (Html.BeginForm("Detalji", "Arrangement", FormMethod.Get))
+                        <!-- Akcije za menadžera nad smeštajem -->
+                        @if (user != null && user.Uloga == TuristickaAgencija.Models.Uloga.Menadzer &&
+                            user.KorisnickoIme == Model.Kreirao)
                         {
-                            <input type="hidden" name="id" value="@Model.Id" />
-                            <input type="hidden" name="smestajId" value="@smestaj.Id" />
+                            <div class="mb-3">
+                                @Html.ActionLink("✏ Izmeni smeštaj", "IzmeniSmestaj", "Arrangement",
+                                    new { arrangementId = Model.Id, smestajId = smestaj.Id },
+                                    new { @class = "btn btn-warning btn-sm me-1" })
 
-                            <div class="row mb-2">
-                                <div class="col-md-6">
-                                    <input type="number" name="minGostiju" placeholder="Min gostiju" class="form-control" value="@Request["minGostiju"]" />
-                                </div>
-                                <div class="col-md-6">
-                                    <input type="number" name="maxGostiju" placeholder="Max gostiju" class="form-control" value="@Request["maxGostiju"]" />
-                                </div>
+                                @Html.ActionLink("🗑 Obriši smeštaj", "ObrisiSmestaj", "Arrangement",
+                                    new { arrangementId = Model.Id, smestajId = smestaj.Id },
+                                    new { @class = "btn btn-danger btn-sm" })
                             </div>
 
-                            <div class="row mb-2">
-                                <div class="col-md-6">
-                                    <label><b>Ljubimci:</b></label><br />
-                                    <label><input type="radio" name="ljubimci" value="true" @(Request["ljubimci"] == "true" ? "checked" : "") /> Da</label>
-                                    <label><input type="radio" name="ljubimci" value="false" @(Request["ljubimci"] == "false" ? "checked" : "") /> Ne</label>
-                                </div>
-
-                                <div class="col-md-6">
-                                    @Html.DropDownList("sortJedinice", new List<SelectListItem>
-                                    {
-                                        new SelectListItem { Text="Broj gostiju (rastuce)", Value="gostiju_asc" },
-                                        new SelectListItem { Text="Broj gostiju (opadajuce)", Value="gostiju_desc" },
-                                        new SelectListItem { Text="Cena (rastuce)", Value="cena_asc" },
-                                        new SelectListItem { Text="Cena (opadajuce)", Value="cena_desc" }
-                                    }, "Bez sortiranja", new { @class = "form-control" })
-                                </div>
-                            </div>
-
-                            <div class="row mb-2">
-                                <div class="col-md-12 text-end">
-                                    <button type="submit" class="btn btn-secondary btn-sm">🔍 Filtriraj</button>
-                                </div>
-                            </div>
+                            <a class="btn btn-success btn-sm mb-2"
+                               href="@Url.Action("DodajJedinicu", "Arrangement", new { arrangementId = Model.Id, smestajId = smestaj.Id })">
+                                ➕ Dodaj jedinicu
+                            </a>
                         }
 
                         <!-- Jedinice -->
@@ -179,8 +97,7 @@
                                                 else
                                                 {
                                                     <span class="text-success">Slobodna</span>
-                                                    if (Session["User"] != null &&
-                                                         ((TuristickaAgencija.Models.UserModel)Session["User"]).Uloga == TuristickaAgencija.Models.Uloga.Turista)
+                                                    if (user != null && user.Uloga == TuristickaAgencija.Models.Uloga.Turista)
                                                     {
                                                         <br />
                                                         @Html.ActionLink("✅ Rezerviši", "Rezervisi", "Reservation",
@@ -189,16 +106,39 @@
                                                     }
                                                 }
                                             </p>
+
+                                            <!-- Akcije za menadžera nad jedinicom -->
+                                            @if (user != null && user.Uloga == TuristickaAgencija.Models.Uloga.Menadzer &&
+                                                user.KorisnickoIme == Model.Kreirao)
+                                            {
+                                                <div class="mt-2">
+                                                    @Html.ActionLink("✏ Izmeni", "IzmeniJedinicu", "Arrangement",
+                                                        new { arrangementId = Model.Id, smestajId = smestaj.Id, jedinicaId = j.Id },
+                                                        new { @class = "btn btn-warning btn-sm me-1" })
+
+                                                    @Html.ActionLink("🗑 Obriši", "ObrisiJedinicu", "Arrangement",
+                                                        new { arrangementId = Model.Id, smestajId = smestaj.Id, jedinicaId = j.Id },
+                                                        new { @class = "btn btn-danger btn-sm" })
+                                                </div>
+                                            }
                                         </div>
                                     </div>
                                 }
                             </div>
+                        }
+                        else
+                        {
+                            <p><i>Nema dodatih jedinica.</i></p>
                         }
                     </div>
                 </div>
             </div>
         }
     </div>
+}
+else
+{
+    <p>Nema smeštaja za ovaj aranžman.</p>
 }
 
 <hr />
@@ -214,7 +154,6 @@
                 <p><b>Tip:</b> @smestaj.Tip</p>
                 <p><b>Zvezdice:</b> @Html.Raw(new string('★', smestaj.BrojZvezdica))</p>
 
-                <!-- Komentari za smeštaj -->
                 <h5>Komentari</h5>
                 @if (smestaj.Komentari != null && smestaj.Komentari.Count > 0)
                 {

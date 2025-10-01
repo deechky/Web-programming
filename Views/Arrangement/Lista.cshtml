@@ -1,7 +1,9 @@
 ﻿@model List<TuristickaAgencija.Models.ArrangementModel>
+@using TuristickaAgencija.Models
 
 @{
     ViewBag.Title = "Lista aranžmana";
+    var user = (UserModel)Session["User"];
 }
 
 <h2 class="mb-4">🏖 Lista aranžmana</h2>
@@ -85,20 +87,10 @@
     {
         <div class="col-md-4 mb-4">
             <div class="card h-100 shadow-sm border-0">
-                @if (!string.IsNullOrEmpty(aranzman.Poster))
-                {
-                    <img src="~/Content/Posters/@aranzman.Poster"
-                         class="card-img-top rounded-top"
-                         style="height:200px; object-fit:cover;"
-                         alt="Poster" />
-                }
-                else
-                {
-                    <img src="~/Content/Posters/default.jpg"
-                         class="card-img-top rounded-top"
-                         style="height:200px; object-fit:cover;"
-                         alt="Poster" />
-                }
+                <img src="~/Content/Posters/@(string.IsNullOrEmpty(aranzman.Poster) ? "default.jpg" : aranzman.Poster)"
+                     class="card-img-top rounded-top"
+                     style="height:200px; object-fit:cover;"
+                     alt="Poster" />
 
                 <div class="card-body">
                     <h5 class="card-title fw-bold">@aranzman.Naziv</h5>
@@ -117,12 +109,21 @@
 
                 <div class="card-footer bg-white text-center border-0">
                     <a href="@Url.Action("Detalji", "Arrangement", new { id = aranzman.Id })"
-                       class="btn btn-outline-primary w-100">
+                       class="btn btn-outline-primary w-100 mb-2">
                         ℹ Pogledaj detalje
                     </a>
+
+                    @* Dugmad samo ako je menadžer vlasnik *@
+                    @if (user != null && user.Uloga == Uloga.Menadzer && user.KorisnickoIme == aranzman.Kreirao)
+                    {
+                        <a href="@Url.Action("Izmeni", "Arrangement", new { id = aranzman.Id })"
+                           class="btn btn-warning w-100 mb-2">✏ Izmeni</a>
+
+                        <a href="@Url.Action("Obrisi", "Arrangement", new { id = aranzman.Id })"
+                           class="btn btn-danger w-100">🗑 Obriši</a>
+                    }
                 </div>
             </div>
         </div>
     }
 </div>
-

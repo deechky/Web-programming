@@ -1,0 +1,46 @@
+﻿@model TuristickaAgencija.Models.ReservationModel
+
+@{
+    ViewBag.Title = "Detalji rezervacije";
+    var aranzman = ViewBag.Aranzman as TuristickaAgencija.Models.ArrangementModel;
+    var smestaj = ViewBag.Smestaj as TuristickaAgencija.Models.AccommodationModel;
+    var jedinica = ViewBag.Jedinica as TuristickaAgencija.Models.AccommodationUnitModel;
+}
+
+<h2>Detalji rezervacije</h2>
+
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <h4 class="card-title">@Model.ArrangementNaziv</h4>
+        <p><b>Status:</b> @Model.Status</p>
+        <p><b>Datum rezervacije:</b> @Model.DatumRezervacije.ToString("dd.MM.yyyy HH:mm")</p>
+
+        <hr />
+        <h5>Smeštaj: @Model.SmestajNaziv</h5>
+        @if (jedinica != null)
+        {
+            <p><b>Jedinica:</b> @jedinica.DozvoljenBrojGostiju gostiju - @jedinica.Cena €</p>
+        }
+
+        @if (aranzman != null)
+        {
+            <p><b>Lokacija:</b> @aranzman.Lokacija</p>
+            <p><b>Trajanje:</b> @aranzman.DatumPocetka.ToString("dd.MM.yyyy") - @aranzman.DatumZavrsetka.ToString("dd.MM.yyyy")</p>
+            <p><b>Opis:</b> @aranzman.Opis</p>
+        }
+    </div>
+</div>
+
+<div>
+    <a href="@Url.Action("MojeRezervacije", "Reservation")" class="btn btn-secondary">⬅ Nazad</a>
+
+    @if (Model.Status == TuristickaAgencija.Models.RezervacijaStatus.Aktivna && aranzman != null && aranzman.DatumZavrsetka > DateTime.Now)
+    {
+        @Html.ActionLink("❌ Otkazi rezervaciju", "Otkazi", "Reservation", new { id = Model.Id }, new { @class = "btn btn-danger ms-2" })
+    }
+
+    @if (Model.MozeOstavitiKomentar)
+    {
+        @Html.ActionLink("✍ Ostavi komentar", "OstaviKomentar", "Reservation", new { rezervacijaId = Model.Id }, new { @class = "btn btn-info ms-2" })
+    }
+</div>

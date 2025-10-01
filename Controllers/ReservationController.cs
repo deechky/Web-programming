@@ -29,7 +29,7 @@ namespace TuristickaAgencija.Controllers
 
         // ================= TURISTA =================
 
-        public ActionResult MojeRezervacije()
+        public ActionResult MojeRezervacije(string naziv, string status, int? id, string sort)
         {
             var user = (UserModel)Session["User"];
             if (user == null || user.Uloga != Uloga.Turista)
@@ -38,7 +38,6 @@ namespace TuristickaAgencija.Controllers
             var rezervacije = UcitajRezervacije().Where(x => x.Turista == user.KorisnickoIme).ToList();
             var putovanja = JsonConvert.DeserializeObject<List<ArrangementModel>>(System.IO.File.ReadAllText(putovanjaPath));
 
-            // Dopuni rezervacije nazivima
             foreach (var r in rezervacije)
             {
                 var aranzman = putovanja.FirstOrDefault(a => a.Id == r.ArrangementId);
@@ -48,12 +47,58 @@ namespace TuristickaAgencija.Controllers
                 r.ArrangementNaziv = aranzman?.Naziv;
                 r.SmestajNaziv = smestaj?.Naziv;
                 r.JedinicaOpis = jedinica != null ? $"{jedinica.DozvoljenBrojGostiju} gostiju - {jedinica.Cena}€" : "";
+
+                // ➡ Logika za komentare
+                if (aranzman != null)
+                {
+                    r.MozeOstavitiKomentar = r.Status == RezervacijaStatus.Aktivna &&
+                                             aranzman.DatumZavrsetka < DateTime.Now;
+                }
             }
 
-            return View("MojeRezervacije",
-    rezervacije.Where(x => x.Turista == user.KorisnickoIme && x.Status == RezervacijaStatus.Aktivna).ToList());
+            // 🔎 filtriranje (isto kao pre)
+            if (!string.IsNullOrEmpty(naziv))
+                rezervacije = rezervacije.Where(r => r.ArrangementNaziv != null &&
+                                                     r.ArrangementNaziv.ToLower().Contains(naziv.ToLower())).ToList();
 
+            if (!string.IsNullOrEmpty(status))
+                rezervacije = rezervacije.Where(r => r.Status.ToString().Equals(status, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            if (id.HasValue)
+                rezervacije = rezervacije.Where(r => r.Id == id.Value).ToList();
+
+            // ↕ sortiranje
+            switch (sort)
+            {
+                case "naziv_asc":
+                    rezervacije = rezervacije.OrderBy(r => r.ArrangementNaziv).ToList();
+                    break;
+                case "naziv_desc":
+                    rezervacije = rezervacije.OrderByDescending(r => r.ArrangementNaziv).ToList();
+                    break;
+            }
+
+            // ➡ Podela na aktivne i istoriju
+            var aktivne = new List<ReservationModel>();
+            var istorija = new List<ReservationModel>();
+
+            foreach (var r in rezervacije)
+            {
+                var aranzman = putovanja.FirstOrDefault(a => a.Id == r.ArrangementId);
+                if (aranzman == null) continue;
+
+                if (r.Status == RezervacijaStatus.Aktivna && aranzman.DatumZavrsetka > DateTime.Now)
+                    aktivne.Add(r); // putovanje tek treba da se desi
+                else
+                    istorija.Add(r); // ili otkazano, ili prošlo
+            }
+
+            ViewBag.Aktivne = aktivne;
+            ViewBag.Istorija = istorija;
+
+            return View("MojeRezervacije", rezervacije);
         }
+
 
         public ActionResult Rezervisi(int arrangementId, int smestajId, int jedinicaId)
         {
@@ -62,6 +107,17 @@ namespace TuristickaAgencija.Controllers
                 return RedirectToAction("Login", "Auth");
 
             var rezervacije = UcitajRezervacije();
+
+            // 🚫 Provera da li već postoji aktivna rezervacija iste jedinice za ovog korisnika
+            if (rezervacije.Any(r => r.Turista == user.KorisnickoIme &&
+                                     r.ArrangementId == arrangementId &&
+                                     r.SmestajId == smestajId &&
+                                     r.JedinicaId == jedinicaId &&
+                                     r.Status == RezervacijaStatus.Aktivna))
+            {
+                TempData["Error"] = "Već imate aktivnu rezervaciju za ovu jedinicu.";
+                return RedirectToAction("Detalji", "Arrangement", new { id = arrangementId });
+            }
 
             var nova = new ReservationModel
             {
@@ -77,7 +133,7 @@ namespace TuristickaAgencija.Controllers
             rezervacije.Add(nova);
             SacuvajRezervacije(rezervacije);
 
-            // Obeleži jedinicu kao zauzetu
+            // ✅ Obeleži jedinicu kao zauzetu
             var putovanja = JsonConvert.DeserializeObject<List<ArrangementModel>>(System.IO.File.ReadAllText(putovanjaPath));
 
             var aranzman = putovanja.FirstOrDefault(a => a.Id == arrangementId);
@@ -91,6 +147,7 @@ namespace TuristickaAgencija.Controllers
 
             return RedirectToAction("Detalji", "Arrangement", new { id = arrangementId });
         }
+
 
         public ActionResult Otkazi(int id)
         {
@@ -126,6 +183,68 @@ namespace TuristickaAgencija.Controllers
             return RedirectToAction("MojeRezervacije");
         }
 
+        // ================= KOMENTARI =================
+
+        [HttpGet]
+        public ActionResult OstaviKomentar(int rezervacijaId)
+        {
+            var user = (UserModel)Session["User"];
+            if (user == null || user.Uloga != Uloga.Turista)
+                return RedirectToAction("Login", "Auth");
+
+            var rezervacije = UcitajRezervacije();
+            var rez = rezervacije.FirstOrDefault(r => r.Id == rezervacijaId && r.Turista == user.KorisnickoIme);
+            if (rez == null) return HttpNotFound();
+
+            var putovanja = JsonConvert.DeserializeObject<List<ArrangementModel>>(System.IO.File.ReadAllText(putovanjaPath));
+            var aranzman = putovanja.FirstOrDefault(a => a.Id == rez.ArrangementId);
+            if (aranzman == null || aranzman.DatumZavrsetka > DateTime.Now)
+                return HttpNotFound();
+
+            ViewBag.AranzmanNaziv = aranzman.Naziv;
+            return View("OstaviKomentar", new LeaveCommentViewModel { RezervacijaId = rezervacijaId });
+        }
+
+
+        [HttpPost]
+        public ActionResult OstaviKomentar(LeaveCommentViewModel model)
+        {
+            var user = (UserModel)Session["User"];
+            if (user == null || user.Uloga != Uloga.Turista)
+                return RedirectToAction("Login", "Auth");
+
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var rezervacije = UcitajRezervacije();
+            var rez = rezervacije.FirstOrDefault(r => r.Id == model.RezervacijaId && r.Turista == user.KorisnickoIme);
+            if (rez == null) return HttpNotFound();
+
+            var putovanja = JsonConvert.DeserializeObject<List<ArrangementModel>>(System.IO.File.ReadAllText(putovanjaPath));
+            var aranzman = putovanja.FirstOrDefault(a => a.Id == rez.ArrangementId);
+            var smestaj = aranzman?.Smestaji.FirstOrDefault(s => s.Id == rez.SmestajId);
+            if (smestaj == null) return HttpNotFound();
+
+            if (smestaj.Komentari == null)
+                smestaj.Komentari = new List<CommentModel>();
+
+            smestaj.Komentari.Add(new CommentModel
+            {
+                Id = smestaj.Komentari.Any() ? smestaj.Komentari.Max(c => c.Id) + 1 : 1,
+                Autor = user.KorisnickoIme,
+                Datum = DateTime.Now,
+                Tekst = model.Tekst,
+                Ocena = model.Ocena,
+                Obrisan = false
+            });
+
+            System.IO.File.WriteAllText(putovanjaPath, JsonConvert.SerializeObject(putovanja, Formatting.Indented));
+
+            TempData["Success"] = "Uspešno ste ostavili komentar.";
+            return RedirectToAction("MojeRezervacije");
+        }
+
+
         // ================= MENADŽER =================
 
         public ActionResult Lista()
@@ -148,9 +267,40 @@ namespace TuristickaAgencija.Controllers
                 r.ArrangementNaziv = aranzman?.Naziv;
                 r.SmestajNaziv = smestaj?.Naziv;
                 r.JedinicaOpis = jedinica != null ? $"{jedinica.DozvoljenBrojGostiju} gostiju - {jedinica.Cena}€" : "";
+
+                r.MozeOstavitiKomentar =
+                 aranzman != null &&
+                 aranzman.DatumZavrsetka < DateTime.Now &&  // aranžman je prošao
+                 r.Status == RezervacijaStatus.Aktivna;    // rezervacija nije otkazana
             }
 
             return View("Lista", rezervacije);
+        }
+
+        public ActionResult Detalji(int id)
+        {
+            var user = (UserModel)Session["User"];
+            if (user == null || user.Uloga != Uloga.Turista)
+                return RedirectToAction("Login", "Auth");
+
+            var rezervacije = UcitajRezervacije();
+            var rez = rezervacije.FirstOrDefault(r => r.Id == id && r.Turista == user.KorisnickoIme);
+            if (rez == null) return HttpNotFound();
+
+            var putovanja = JsonConvert.DeserializeObject<List<ArrangementModel>>(System.IO.File.ReadAllText(putovanjaPath));
+            var aranzman = putovanja.FirstOrDefault(a => a.Id == rez.ArrangementId);
+            var smestaj = aranzman?.Smestaji.FirstOrDefault(s => s.Id == rez.SmestajId);
+            var jedinica = smestaj?.Jedinice.FirstOrDefault(j => j.Id == rez.JedinicaId);
+
+            rez.ArrangementNaziv = aranzman?.Naziv;
+            rez.SmestajNaziv = smestaj?.Naziv;
+            rez.JedinicaOpis = jedinica != null ? $"{jedinica.DozvoljenBrojGostiju} gostiju - {jedinica.Cena}€" : "";
+
+            ViewBag.Aranzman = aranzman;
+            ViewBag.Smestaj = smestaj;
+            ViewBag.Jedinica = jedinica;
+
+            return View("Detalji", rez);
         }
 
     }

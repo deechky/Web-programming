@@ -39,6 +39,10 @@ namespace TuristickaAgencija.Models
 
             [JsonIgnore]
             public string JedinicaOpis { get; set; }
-        }
+       
+            [JsonIgnore]
+             public bool MozeOstavitiKomentar { get; set; }
+
     }
+}
 

@@ -2,10 +2,10 @@
 
 @{
     ViewBag.Title = "Moje rezervacije";
-    var aktivne = Model.Where(r => r.Status == TuristickaAgencija.Models.RezervacijaStatus.Aktivna
-                                && r.DatumRezervacije >= DateTime.Now.AddMonths(-1)).ToList();
-    var istorija = Model.Where(r => r.Status == TuristickaAgencija.Models.RezervacijaStatus.Otkazana
-                                 || r.DatumRezervacije < DateTime.Now).ToList();
+
+    // Preuzimamo liste koje smo već pripremili u kontroleru
+    var aktivne = ViewBag.Aktivne as List<TuristickaAgencija.Models.ReservationModel>;
+    var istorija = ViewBag.Istorija as List<TuristickaAgencija.Models.ReservationModel>;
 }
 
 <h2>Moje rezervacije</h2>
@@ -14,6 +14,35 @@
 {
     <div class="alert alert-danger">
         @TempData["Error"]
+    </div>
+}
+
+@using (Html.BeginForm("MojeRezervacije", "Reservation", FormMethod.Get))
+{
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <input type="text" name="naziv" value="@Request["naziv"]" class="form-control" placeholder="Naziv aranžmana" />
+        </div>
+        <div class="col-md-2">
+            <select name="status" class="form-control">
+                <option value="">--Status--</option>
+                <option value="Aktivna" @(Request["status"] == "Aktivna" ? "selected" : "")>Aktivna</option>
+                <option value="Otkazana" @(Request["status"] == "Otkazana" ? "selected" : "")>Otkazana</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="number" name="id" value="@Request["id"]" class="form-control" placeholder="ID rezervacije" />
+        </div>
+        <div class="col-md-3">
+            <select name="sort" class="form-control">
+                <option value="">Bez sortiranja</option>
+                <option value="naziv_asc" @(Request["sort"] == "naziv_asc" ? "selected" : "")>Naziv (A-Z)</option>
+                <option value="naziv_desc" @(Request["sort"] == "naziv_desc" ? "selected" : "")>Naziv (Z-A)</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">🔍 Pretraži</button>
+        </div>
     </div>
 }
 
@@ -30,7 +59,7 @@
         </tr>
     </thead>
     <tbody>
-        @if (aktivne.Any())
+        @if (aktivne != null && aktivne.Any())
         {
             foreach (var r in aktivne)
             {
@@ -41,6 +70,9 @@
                     <td><span class="text-success">@r.Status</span></td>
                     <td>@r.DatumRezervacije.ToString("dd/MM/yyyy HH:mm")</td>
                     <td>
+                        @Html.ActionLink("📄 Detalji", "Detalji", "Reservation",
+                            new { id = r.Id }, new { @class = "btn btn-outline-primary btn-sm me-1" })
+
                         @Html.ActionLink("❌ Otkazi", "Otkazi", "Reservation",
                             new { id = r.Id }, new { @class = "btn btn-danger btn-sm" })
                     </td>
@@ -56,7 +88,6 @@
     </tbody>
 </table>
 
-
 <h3>Istorija rezervacija</h3>
 <table class="table table-bordered">
     <thead>
@@ -66,10 +97,11 @@
             <th>Jedinica</th>
             <th>Status</th>
             <th>Datum rezervacije</th>
+            <th>Akcije</th>
         </tr>
     </thead>
     <tbody>
-        @if (istorija.Any())
+        @if (istorija != null && istorija.Any())
         {
             foreach (var r in istorija)
             {
@@ -79,13 +111,27 @@
                     <td>@r.JedinicaOpis</td>
                     <td>@r.Status</td>
                     <td>@r.DatumRezervacije.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        @Html.ActionLink("📄 Detalji", "Detalji", "Reservation",
+                            new { id = r.Id }, new { @class = "btn btn-outline-primary btn-sm me-1" })
+
+                        @if (r.MozeOstavitiKomentar)
+                        {
+                            @Html.ActionLink("✍ Ostavi komentar", "OstaviKomentar", "Reservation",
+                                new { rezervacijaId = r.Id }, new { @class = "btn btn-sm btn-info" })
+                        }
+                        else
+                        {
+                            <span class="text-muted">Nema akcija</span>
+                        }
+                    </td>
                 </tr>
             }
         }
         else
         {
             <tr>
-                <td colspan="5" class="text-center text-muted">Nemate prethodnih ili otkazanih rezervacija.</td>
+                <td colspan="6" class="text-center text-muted">Nemate prethodnih ili otkazanih rezervacija.</td>
             </tr>
         }
     </tbody>

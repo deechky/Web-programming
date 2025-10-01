@@ -54,8 +54,8 @@
     </div>
 
     <div>
-        <label>Poster (naziv fajla ili URL slike):</label>
-        @Html.TextBoxFor(m => m.Poster, new { @class = "form-control" })
+        <label>Poster (naziv fajla iz Content/Images ili URL slike):</label>
+        @Html.TextBoxFor(m => m.Poster, new { @class = "form-control", placeholder = "novisad.jpg ili https://..." })
     </div>
 
     <br />

@@ -43,5 +43,23 @@
     "JedinicaId": 3,
     "Status": 0,
     "DatumRezervacije": "2025-09-29T22:48:40.3865875+02:00"
+  },
+  {
+    "Id": 6,
+    "Turista": "turista",
+    "ArrangementId": 2,
+    "SmestajId": 3,
+    "JedinicaId": 4,
+    "Status": 0,
+    "DatumRezervacije": "2025-10-01T00:16:23.9200681+02:00"
+  },
+  {
+    "Id": 7,
+    "Turista": "turista",
+    "ArrangementId": 6,
+    "SmestajId": 17,
+    "JedinicaId": 23,
+    "Status": 0,
+    "DatumRezervacije": "2025-10-01T01:42:50.3314471+02:00"
   }
 ]

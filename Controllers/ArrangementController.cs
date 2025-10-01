@@ -232,11 +232,15 @@ namespace TuristickaAgencija.Controllers
             var putovanja = UcitajPutovanja();
             novi.Id = putovanja.Any() ? putovanja.Max(p => p.Id) + 1 : 1;
 
+            // Automatski upisujemo menadžera
+            novi.Kreirao = user.KorisnickoIme;
+
             putovanja.Add(novi);
             SacuvajPutovanja(putovanja);
 
             return RedirectToAction("Lista");
         }
+
 
         public ActionResult Izmeni(int id)
         {
@@ -535,5 +539,6 @@ namespace TuristickaAgencija.Controllers
 
             return RedirectToAction("Detalji", new { id = arrangementId });
         }
+
     }
 }

@@ -1,20 +1,47 @@
 ﻿[
 	{
 		"Id": 1,
-		"TuristaUsername": "pera123",
-		"Status": "Aktivna",
+		"Turista": "turista",
 		"ArrangementId": 1,
 		"SmestajId": 1,
 		"JedinicaId": 2,
-		"DatumRezervacije": "2025-09-29T12:00:00"
+		"Status": "Aktivna",
+		"DatumRezervacije": "2025-09-20T10:15:00"
 	},
 	{
 		"Id": 2,
-		"TuristaUsername": "mika456",
-		"Status": "Otkazana",
+		"Turista": "turista",
 		"ArrangementId": 2,
 		"SmestajId": 3,
-		"JedinicaId": 5,
-		"DatumRezervacije": "2025-09-20T09:30:00"
+		"JedinicaId": 4,
+		"Status": "Otkazana",
+		"DatumRezervacije": "2025-03-05T15:30:00"
+	},
+	{
+		"Id": 3,
+		"Turista": "turista",
+		"ArrangementId": 3,
+		"SmestajId": 5,
+		"JedinicaId": 6,
+		"Status": "Aktivna",
+		"DatumRezervacije": "2025-09-25T12:00:00"
+	},
+	{
+		"Id": 4,
+		"Turista": "turista",
+		"ArrangementId": 5,
+		"SmestajId": 15,
+		"JedinicaId": 20,
+		"Status": "Aktivna",
+		"DatumRezervacije": "2025-06-10T11:00:00"
+	},
+	{
+		"Id": 5,
+		"Turista": "marko",
+		"ArrangementId": 4,
+		"SmestajId": 7,
+		"JedinicaId": 9,
+		"Status": "Aktivna",
+		"DatumRezervacije": "2025-08-30T09:20:00"
 	}
 ]
