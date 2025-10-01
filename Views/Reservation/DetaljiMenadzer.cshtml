@@ -1,0 +1,37 @@
+﻿@model TuristickaAgencija.Models.ReservationModel
+
+@{
+    ViewBag.Title = "Detalji rezervacije (Menadžer)";
+    var aranzman = ViewBag.Aranzman as TuristickaAgencija.Models.ArrangementModel;
+    var smestaj = ViewBag.Smestaj as TuristickaAgencija.Models.AccommodationModel;
+    var jedinica = ViewBag.Jedinica as TuristickaAgencija.Models.AccommodationUnitModel;
+}
+
+<h2>🔎 Detalji rezervacije</h2>
+
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <h4 class="card-title">@Model.ArrangementNaziv</h4>
+        <p><b>Turista:</b> @Model.Turista</p>
+        <p><b>Status:</b> @Model.Status</p>
+        <p><b>Datum rezervacije:</b> @Model.DatumRezervacije.ToString("dd.MM.yyyy HH:mm")</p>
+
+        <hr />
+        <h5>Smeštaj: @Model.SmestajNaziv</h5>
+        @if (jedinica != null)
+        {
+            <p><b>Jedinica:</b> @jedinica.DozvoljenBrojGostiju gostiju - @jedinica.Cena €</p>
+        }
+
+        @if (aranzman != null)
+        {
+            <p><b>Lokacija:</b> @aranzman.Lokacija</p>
+            <p><b>Trajanje:</b> @aranzman.DatumPocetka.ToString("dd.MM.yyyy") - @aranzman.DatumZavrsetka.ToString("dd.MM.yyyy")</p>
+            <p><b>Opis:</b> @aranzman.Opis</p>
+        }
+    </div>
+</div>
+
+<div>
+    <a href="@Url.Action("Lista", "Reservation")" class="btn btn-secondary">⬅ Nazad na listu</a>
+</div>

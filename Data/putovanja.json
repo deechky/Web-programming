@@ -75,7 +75,8 @@
             "Tekst": "Fenomenalno iskustvo, grad je prelep!",
             "Ocena": 5,
             "Datum": "2025-07-15T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           },
           {
             "Id": 2,
@@ -83,7 +84,8 @@
             "Tekst": "Hotel odličan, ali dosta skup.",
             "Ocena": 4,
             "Datum": "2025-07-18T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           },
           {
             "Id": 3,
@@ -91,7 +93,8 @@
             "Tekst": "Sve pohvale",
             "Ocena": 5,
             "Datum": "2025-10-01T01:05:12.5014636+02:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           }
         ]
       }
@@ -165,7 +168,8 @@
             "Tekst": "Pariz je nestvaran, posebno Ajfelova kula noću!",
             "Ocena": 5,
             "Datum": "2025-05-10T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           },
           {
             "Id": 4,
@@ -173,7 +177,8 @@
             "Tekst": "Dobar aranžman, ali vreme je bilo kišovito.",
             "Ocena": 3,
             "Datum": "2025-05-12T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           }
         ]
       }
@@ -233,7 +238,8 @@
             "Tekst": "Budva je bila odlična, plaže i noćni život su top!",
             "Ocena": 5,
             "Datum": "2025-08-30T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           },
           {
             "Id": 6,
@@ -241,7 +247,8 @@
             "Tekst": "Hotel je bio dobar, ali gužva u avgustu ogromna.",
             "Ocena": 4,
             "Datum": "2025-09-01T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           }
         ]
       },
@@ -315,7 +322,8 @@
             "Tekst": "Prelep grad, posebno vožnja brodićem kroz kanale.",
             "Ocena": 5,
             "Datum": "2025-09-12T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           }
         ]
       },
@@ -348,7 +356,8 @@
             "Tekst": "Hostel je bio prosečan, ali lokacija fantastična.",
             "Ocena": 3,
             "Datum": "2025-09-13T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           }
         ]
       }
@@ -408,7 +417,8 @@
             "Tekst": "Hotel u centru je bio fantastičan, sve je blizu.",
             "Ocena": 5,
             "Datum": "2025-06-30T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           }
         ]
       },
@@ -441,7 +451,8 @@
             "Tekst": "Apartman u Trastevere je imao odličnu lokaciju, ali nije bilo bazena.",
             "Ocena": 4,
             "Datum": "2025-07-01T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           }
         ]
       }
@@ -501,7 +512,8 @@
             "Tekst": "Hotel na plaži je bio savršen za porodični odmor.",
             "Ocena": 5,
             "Datum": "2025-07-26T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           }
         ]
       },
@@ -534,7 +546,8 @@
             "Tekst": "Hostel je bio pristupačan, ali malo bučan tokom noći.",
             "Ocena": 3,
             "Datum": "2025-07-27T00:00:00",
-            "Obrisan": false
+            "Obrisan": false,
+            "Status": 0
           }
         ]
       }
@@ -543,35 +556,44 @@
     "Kreirao": null
   },
   {
-    "Id": 8,
-    "Naziv": "aa",
-    "Tip": "a",
-    "Prevoz": "avion",
-    "Lokacija": "a",
-    "DatumPocetka": "2025-11-26T00:00:00",
-    "DatumZavrsetka": "2025-11-01T00:00:00",
-    "MaksimalanBrojPutnika": 1,
-    "Opis": "cc",
-    "Program": "cc",
-    "Poster": "novisad.jpg",
-    "Smestaji": [],
-    "Obrisan": true,
-    "Kreirao": "menadzer"
-  },
-  {
-    "Id": 9,
+    "Id": 10,
     "Naziv": "Hotel Park",
-    "Tip": "Hotel",
+    "Tip": "Putovanje",
     "Prevoz": "avion",
-    "Lokacija": "Paris",
-    "DatumPocetka": "2025-10-12T00:00:00",
-    "DatumZavrsetka": "2025-10-16T00:00:00",
+    "Lokacija": "Novi Sad",
+    "DatumPocetka": "2025-10-10T00:00:00",
+    "DatumZavrsetka": "2025-10-11T00:00:00",
     "MaksimalanBrojPutnika": 1,
     "Opis": "mm",
     "Program": "mm",
     "Poster": "novisad.jpg",
-    "Smestaji": [],
-    "Obrisan": false,
-    "Kreirao": null
+    "Smestaji": [
+      {
+        "Id": 1,
+        "Tip": "Putovanje",
+        "Naziv": "Hotel Park",
+        "BrojZvezdica": 3,
+        "Bazen": true,
+        "SpaCentar": true,
+        "InvaliditetPrilagodjeno": false,
+        "Wifi": false,
+        "Jedinice": [
+          {
+            "Id": 1,
+            "DozvoljenBrojGostiju": 2,
+            "DozvoljeniLjubimci": true,
+            "Cena": 10.0,
+            "Rezervisana": false,
+            "Obrisan": false,
+            "ArrangementId": 10,
+            "SmestajId": 1
+          }
+        ],
+        "Obrisan": false,
+        "Komentari": []
+      }
+    ],
+    "Obrisan": true,
+    "Kreirao": "menadzer"
   }
 ]

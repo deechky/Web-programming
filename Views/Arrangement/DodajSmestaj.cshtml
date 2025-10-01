@@ -5,6 +5,16 @@
 }
 
 <h2>Dodaj smeštaj</h2>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
 
 @using (Html.BeginForm("DodajSmestaj", "Arrangement", FormMethod.Post))
 {

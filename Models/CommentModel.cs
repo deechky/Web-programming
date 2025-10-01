@@ -7,6 +7,12 @@ using System.Web;
 
 namespace TuristickaAgencija.Models
 {
+    public enum StatusKomentara
+    {
+        NaCekanju,
+        Odobren,
+        Odbijen
+    }
     public class CommentModel
     {
         public int Id { get; set; }
@@ -18,6 +24,8 @@ namespace TuristickaAgencija.Models
         public DateTime Datum { get; set; }
 
         public bool Obrisan { get; set; } = false;
+
+        public StatusKomentara Status { get; set; } = StatusKomentara.NaCekanju;
 
 
     }

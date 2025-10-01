@@ -6,6 +6,16 @@
 }
 
 <h2>@Model.Naziv</h2>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
 
 <p><b>Tip aranžmana:</b> @Model.Tip</p>
 <p><b>Prevoz:</b> @Model.Prevoz</p>
@@ -151,19 +161,55 @@ else
         <div class="card shadow-sm mb-4">
             <div class="card-body">
                 <h4 class="card-title">@smestaj.Naziv</h4>
-                <p><b>Tip:</b> @smestaj.Tip</p>
-                <p><b>Zvezdice:</b> @Html.Raw(new string('★', smestaj.BrojZvezdica))</p>
-
                 <h5>Komentari</h5>
                 @if (smestaj.Komentari != null && smestaj.Komentari.Count > 0)
                 {
-                    foreach (var k in smestaj.Komentari.Where(c => !c.Obrisan))
+                    var ulogovani = Session["User"] as TuristickaAgencija.Models.UserModel;
+
+                    if (ulogovani != null && ulogovani.Uloga == TuristickaAgencija.Models.Uloga.Menadzer &&
+                        Model.Kreirao == ulogovani.KorisnickoIme)
                     {
-                        <div class="border rounded p-2 mb-2">
-                            <p><b>@k.Autor</b> (@k.Datum.ToString("dd.MM.yyyy"))</p>
-                            <p>@k.Tekst</p>
-                            <p>Ocena: @Html.Raw(new string('★', k.Ocena))</p>
-                        </div>
+                        <!-- Menadžer vidi sve -->
+                        foreach (var k in smestaj.Komentari.Where(c => !c.Obrisan))
+                        {
+                            <div class="border rounded p-2 mb-2">
+                                <p><b>@k.Autor</b> (@k.Datum.ToString("dd.MM.yyyy"))</p>
+                                <p>@k.Tekst</p>
+                                <p>Ocena: @Html.Raw(new string('★', k.Ocena))</p>
+                                <p>Status: <b>@k.Status</b></p>
+
+                                @if (k.Status == TuristickaAgencija.Models.StatusKomentara.NaCekanju)
+                                {
+                                    <div class="mt-2">
+                                        @Html.ActionLink("✅ Odobri", "OdobriKomentar", "Arrangement",
+                                            new { arrangementId = Model.Id, smestajId = smestaj.Id, komentarId = k.Id },
+                                            new { @class = "btn btn-success btn-sm me-2" })
+
+                                        @Html.ActionLink("❌ Odbij", "OdbijKomentar", "Arrangement",
+                                            new { arrangementId = Model.Id, smestajId = smestaj.Id, komentarId = k.Id },
+                                            new { @class = "btn btn-danger btn-sm" })
+                                    </div>
+                                }
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <!-- Turisti vide samo odobrene -->
+                        foreach (var k in smestaj.Komentari.Where(c => !c.Obrisan &&
+                                (c.Status == TuristickaAgencija.Models.StatusKomentara.Odobren ||
+                                (ulogovani != null && ulogovani.KorisnickoIme == c.Autor && c.Status == TuristickaAgencija.Models.StatusKomentara.Odbijen))))
+                        {
+                            <div class="border rounded p-2 mb-2">
+                                <p><b>@k.Autor</b> (@k.Datum.ToString("dd.MM.yyyy"))</p>
+                                <p>@k.Tekst</p>
+                                <p>Ocena: @Html.Raw(new string('★', k.Ocena))</p>
+                                @if (k.Status == TuristickaAgencija.Models.StatusKomentara.Odbijen)
+                                {
+                                    <p class="text-danger"><i>❌ Vaš komentar je odbijen.</i></p>
+                                }
+                            </div>
+                        }
                     }
                 }
                 else

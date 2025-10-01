@@ -212,6 +212,7 @@
     <Content Include="Views\User\Profil.cshtml" />
     <Content Include="Views\Reservation\OstaviKomentar.cshtml" />
     <Content Include="Views\Reservation\Detalji.cshtml" />
+    <Content Include="Views\Reservation\DetaljiMenadzer.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
